@@ -27,10 +27,8 @@ If you're a new release manager, start by looking at the [release setup notes](h
 ### Quick Checklist
 
 - [ ] **1. Start a new release branch**.
-    1. Run: `git checkout latest && git pull`
+    1. Run: `git checkout release-next && git pull`
     1. Run: `npm run resetdeps`
-    1. Run: `git checkout -b release/v<MAJOR>.<MINOR>.<PATCH>`
-    1. Run: `git push origin release/v<MAJOR>.<MINOR>.<PATCH>` in order to create the remote branch as we'll need it later
 - [ ] **2. Pull in PRs**
 	1. Install the `pull` cli: `npm i -g @npmcli/pull`
     1. Run: `pull <pull # OR url>`
@@ -50,7 +48,8 @@ If you're a new release manager, start by looking at the [release setup notes](h
 - [ ] **6. Update Version**
 	* Run: `npm version <exact version number>|major|minor|patch`
 - [ ] **7. Push to GitHub**
-    * Run: `git push origin release/v<MAJOR>.<MINOR>.<PATCH>`
+    * Run: `git push origin release-next`
+    * Run: `git push origin release-next:release/v<MAJOR>.<MINOR>.<PATCH>` (creates a release branch in the remote repo)
 - [ ] **8. Publish Package**
 	* Run: `make publish`
 - [ ] **9. Update Dist Tags**
@@ -58,7 +57,7 @@ If you're a new release manager, start by looking at the [release setup notes](h
     1. Run: `npm dist-tag add npm@<version> lts`
     1. Run: `npm dist-tag add npm@<version> next`
 - [ ] **10. Add release notes** - ref: [release x.x.x](https://github.com/npm/cli/releases)
-- [ ] [**11. Merge the release branch into `release-next` & `latest`**](#merge-the-release)
+- [ ] [**11. Merge the release branch into `latest`**](#merge-the-release)
 - [ ] **12. Post on Twitter** w/ ref to GitHub tag/changleog- ref: [new **post**](https://twitter.com/home)
 - [ ] [**13. Update Node.js**](#submitting-to-nodejs)
 
