@@ -48,7 +48,6 @@ If you're a new release manager, start by looking at the [release setup notes](h
 - [ ] **6. Update Version**
 	* Run: `npm version <exact version number>|major|minor|patch`
 - [ ] **7. Push to GitHub**
-    * Run: `git push origin release-next`
     * Run: `git push origin release-next:release/v<MAJOR>.<MINOR>.<PATCH>` (creates a release branch in the remote repo)
 - [ ] **8. Publish Package**
 	* Run: `make publish`
