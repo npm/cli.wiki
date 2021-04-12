@@ -15,7 +15,7 @@ npm WARN registry
 npm WARN registry More info here: https://github.com/npm/cli/wiki/No-auth-for-URI,-but-auth-present-for-scoped-registry
 ```
 
-Luckily, if you were relying on the previous behavior, the workaround is fairly simple.
+Luckily, if you were relying on the previous behavior, the workaround is fairly straightforward, and this change makes you less likely to leak your npm authentication token unintentionally.
 
 ## Fix
 
