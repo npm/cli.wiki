@@ -143,6 +143,6 @@ Before starting, make sure that you're working from a clone of Node.js where:
 ```bash
 git checkout latest
 git fetch && git pull
-git merge --ff-only release/x.y.z
+git merge --ff-only origin/release/vx.y.z
 git push origin latest --follow-tags
 ```
