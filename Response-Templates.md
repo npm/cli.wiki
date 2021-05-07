@@ -15,7 +15,7 @@
 #### Triaging third-party libraries bugs
 
 ```
-**Closing:** we do not support/triage third-party library'/tool's bugs; Please file an issue with the relevant project.
+**Closing:** we do not support/triage third-party libraries or tooling bugs; Please file an issue with the relevant project.
 ```
 
 #### npm ERR! cb() never called!
