@@ -12,6 +12,12 @@
 **Closing:** please use our [issue template](https://github.com/npm/cli/issues/new/choose) &/or review our [contributing guidelines](https://github.com/npm/cli/blob/latest/CONTRIBUTING.md#reporting-bugs).
 ```
 
+#### Triaging third-party libraries bugs
+
+```
+**Closing:** we do not support/triage third-party library'/tool's bugs; Please file an issue with the relevant project.
+```
+
 #### npm ERR! cb() never called!
 
 > Note: use your discretion, low/no information about the environment/circumstances for when this occurred should be closed with the following:
