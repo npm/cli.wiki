@@ -18,6 +18,12 @@
 **Closing:** we do not support/triage third-party libraries or tooling bugs; Please file an issue with the relevant project.
 ```
 
+#### Create an RFC
+
+```
+<authors_username> Thanks for filing this! Since this is working as intended, can you please open an [RFC issue](https://github.com/npm/rfcs) with some details on how you could/would like to see this changed?
+```
+
 #### npm ERR! cb() never called!
 
 > Note: use your discretion, low/no information about the environment/circumstances for when this occurred should be closed with the following:
