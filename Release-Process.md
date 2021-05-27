@@ -50,8 +50,9 @@ If you're a new release manager, start by looking at the [release setup notes](h
 - [ ] **6. Update Version**
 	* Run: `npm version <exact version number>|major|minor|patch`
 - [ ] **7. Push to GitHub**
-    * Run: `git push origin release-next:release/v<MAJOR>.<MINOR>.<PATCH>` (creates a release branch in the remote repo)
-    * Make a PR from this branch to `latest`, with the body being just the changelog for this version, with every entry on one line
+    * Run: `git push origin release-next:release/v<MAJOR>.<MINOR>.<PATCH>` (creates a release branch in the remote repo).
+    * Make a PR from this branch to `latest`, with the body being just the changelog for this version, with every entry on one line.
+    * Ensure PR CI tests pass.
 - [ ] **8. Publish Package**
 	* Run: `make publish`
 - [ ] **9. Update Dist Tags**
@@ -59,7 +60,7 @@ If you're a new release manager, start by looking at the [release setup notes](h
     1. Run: `npm dist-tag add npm@<version> lts`
     1. Run: `npm dist-tag add npm@<version> next`
 - [ ] **10. Add release notes** - ref: [release x.x.x](https://github.com/npm/cli/releases)
-- [ ] [**11. Merge the release branch into `latest`**](#merge-the-release)
+- [ ] [**11. Merge the release branch into `latest`**](#merge-the-release) (this automatically closes the PR)
 - [ ] **12. Post on Twitter** w/ ref to GitHub tag/changleog- ref: [new **post**](https://twitter.com/home)
 - [ ] [**13. Update Node.js**](#submitting-to-nodejs)
 
