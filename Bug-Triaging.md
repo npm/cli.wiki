@@ -1,5 +1,3 @@
-# Bug Triaging
-
 ## Initial Triage Steps
 1. ☑️ Ensure the ticket is a bug, & not a feature request/enhancement
   * If so, **continue..**
