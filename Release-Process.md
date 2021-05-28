@@ -42,6 +42,8 @@ If you're a new release manager, start by looking at the [release setup notes](h
     1. Run: `node ./scripts/bundle-and-gitignore-deps.js`
     1. Run: `git add -A && git commit -m '<pkg>@<version>'` 
 - [ ] **4. Make sure tests pass** ✅
+    1. `node . t`
+    1. `node . run smoke-tests`
 - [ ] **5. Generate Changelog**
 	* Run: `node ./scripts/changelog.js <commitish>` (ex. `<commitish>` should be a tag or SHA reference to the previous release)  
         * Copy output into `CHANGELOG.md`
