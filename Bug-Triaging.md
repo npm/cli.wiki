@@ -1,4 +1,20 @@
-# Templates
+# Bug Triaging
+
+## Initial Triage Steps
+1. ☑️ Ensure the ticket is a bug, & not a feature request/enhancement
+  * If so, **continue..**
+  * If not, send those requests to [`npm/feedback`](https://github.com/npm/feedback) or [`npm/rfcs`](https://github.com/npm/rfcs) & **🚫 close ticket**
+2. ☑️ Ensure the ticket is using our issue template
+  * If so, **continue...**
+  * If not, use discretion/respond for clarity (see templates below) & **🚫 close ticket**
+2. ☑️ Ensure bug is reproducible on the latest version of the `npm` CLI
+  * If so, **continue...**
+  * If not, ask them to upgrade (see templates below) & **🚫 close ticket**
+3. ☑️ Respond w/ a clarifying question(s) (see templates below)
+4. ☑️ Determine & label Priority accordingly (no label is required for low-priority icebox/backlogged bugs)
+5. **Move to next issue...**
+
+## Response Templates
 
 #### Try latest?
 
