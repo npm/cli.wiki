@@ -29,7 +29,7 @@ If you're a new release manager, start by looking at the [release setup notes](h
 
 - [ ] **1. Start a new release branch**.
     1. Run: `git checkout release-next && git pull`
-    1. Run: `npm run resetdeps`
+    1. Run: `node . run resetdeps`
 - [ ] **2. Pull in PRs**
 	1. Install the `pull` cli: `npm i -g @npmcli/pull`
     1. Make sure the PR is against `release-next` and not `latest` (this will make it close purple instead of red)
@@ -37,7 +37,7 @@ If you're a new release manager, start by looking at the [release setup notes](h
     1. Fixes any inconsistencies (such as changing reviewer attribution) then `git commit --amend` (if needed)
     1. Run: `pull update` in order to push the release branch and update the target PR with the ammended commit
 - [ ] **3. Update Deps** 
-    1. Check outdated: `npm outdated` & `npm outdated -a --prod`
+    1. Check outdated: `node . outdated` & `node . outdated -a --prod`
     1. Run: `node . install <pkg>@<version>`
     1. Run: `node ./scripts/bundle-and-gitignore-deps.js`
     1. Run: `git add -A && git commit -m '<pkg>@<version>'` 
@@ -50,7 +50,7 @@ If you're a new release manager, start by looking at the [release setup notes](h
         * Manually reformat & match style of historical updates
         * Run: `git add CHANGELOG.md && git commit -m 'docs: changelog for v<MAJOR>.<MINOR>.<PATCH>'`
 - [ ] **6. Update Version**
-	* Run: `npm version <exact version number>|major|minor|patch`
+	* Run: `node . version <exact version number>|major|minor|patch`
 - [ ] **7. Push to GitHub**
     * Run: `git push origin release-next:release/v<MAJOR>.<MINOR>.<PATCH>` (creates a release branch in the remote repo).
     * Make a PR from this branch to `latest`, with the body being just the changelog for this version, with every entry on one line.
@@ -58,9 +58,9 @@ If you're a new release manager, start by looking at the [release setup notes](h
 - [ ] **8. Publish Package**
 	* Run: `make publish`
 - [ ] **9. Update Dist Tags**
-    1. Run: `npm dist-tag add npm@<version> latest`
-    1. Run: `npm dist-tag add npm@<version> lts`
-    1. Run: `npm dist-tag add npm@<version> next`
+    1. Run: `node . dist-tag add npm@<version> latest`
+    1. Run: `node . dist-tag add npm@<version> lts`
+    1. Run: `node . dist-tag add npm@<version> next`
 - [ ] **10. Add release notes** - ref: [release x.x.x](https://github.com/npm/cli/releases)
 - [ ] [**11. Merge the release branch into `latest`**](#merge-the-release) (this automatically closes the PR)
 - [ ] **12. Post on Twitter** w/ ref to GitHub tag/changleog- ref: [new **post**](https://twitter.com/home)
