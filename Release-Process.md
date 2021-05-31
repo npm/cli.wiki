@@ -128,6 +128,11 @@ next: X.X.X
 
 ### Submitting to Node.js
 
+1. Open the **Create CLI Deps PR** action: https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml
+2. Click `Run workflow` > `Run workflow` green confirmation button
+
+<details>
+<summary>Here's just a ref to the previous, manual way of handling the update</summary>
 Before starting, make sure that you're working from a clone of Node.js where:
 
 * a remote named `downstream` points at `https://github.com/nodejs/node.git`
@@ -137,6 +142,7 @@ Before starting, make sure that you're working from a clone of Node.js where:
 2. Run through the steps in the [**Maintaining npm in Node.js**](https://github.com/nodejs/node/blob/master/doc/guides/maintaining-npm.md) doc.
 3. Once complete, go to [the npm fork of node](https://github.com/npm/node) & create a pull request, ensuring that the base of the PR is `node/master`.
 4. In the body of the PR, link to the release notes for that version.
+</details>
 
 <hr>
 
