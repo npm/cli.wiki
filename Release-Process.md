@@ -2,7 +2,7 @@
 
 * When possible, it is optimal to have both a `latest` (stable) version of `npm` alongside the `next` version under the [`dist-tag`](https://docs.npmjs.com/cli/dist-tag) of `x.y-next`, where `x` and `y` are the semver-major and -minor components of that release's version
 * When issues are found in a `next-x` release, a new patch release will may be published and retagged as `next-x`, to eventually be promoted to `latest` on the following release date
-* The release cadence is optimized for _consistency_ – new releases happen every two-to-four weeks, on the same day of the week (Tuesday)
+* The release cadence is optimized for _consistency_ – new releases happen every two-to-four weeks, on the same day of the week (Thursday)
 * Out-of-band releases can & do happen to address critical security bugs or patch a broken release
 * There is **only one** officially supported release branch: [`npm@6` (`latest`)](https://github.com/npm/cli) (ie. the latest/stable version of npm)
 
