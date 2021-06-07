@@ -5,14 +5,23 @@
 2. ☑️ Ensure the ticket is using our issue template
   * If so, **continue...**
   * If not, use discretion/respond for clarity (see templates below) & **🚫 close ticket**
-2. ☑️ Ensure bug is reproducible on the latest version of the `npm` CLI
+3. ☑️ Ensure bug is unique (ie. search for existing/similar tickets)
+  * If so, **continue...**
+  * If not, add the label `Duplicate`, link the existing issue (see templates below) & **🚫 close ticket**
+4. ☑️ Ensure bug is reproducible on the latest version of the `npm` CLI
   * If so, **continue...**
   * If not, ask them to upgrade (see templates below) & **🚫 close ticket**
-3. ☑️ Respond w/ a clarifying question(s) (see templates below)
-4. ☑️ Determine & label Priority accordingly (no label is required for low-priority icebox/backlogged bugs)
-5. **Move to next issue...**
+5. ☑️ Respond w/ a clarifying question(s) (see templates below)
+6. ☑️ Determine & label Priority accordingly (no label is required for low-priority icebox/backlogged bugs)
+7. **Move to next issue...**
 
 ## Response Templates
+
+#### Duplicate
+
+```
+**Closing:** this looks to be similar if not a duplicate of an existing issue, <issue_id>. If you believe your instance is unique, please provide further clarifying details.
+```
 
 #### Try latest?
 
