@@ -11,9 +11,10 @@
 4. ☑️ Ensure bug is reproducible on the latest version of the `npm` CLI
   * If so, **continue...**
   * If not, ask them to upgrade (see templates below) & **🚫 close ticket**
-5. ☑️ Respond w/ a clarifying question(s) (see templates below)
-6. ☑️ Determine & label Priority accordingly (no label is required for low-priority icebox/backlogged bugs)
-7. **Move to next issue...**
+5. (Optional) ☑️ Write a failing test that reproduces bug & submit a PR
+6. ☑️ Respond w/ a clarifying question(s) (see templates below)
+7. ☑️ Determine & label Priority accordingly (no label is required for low-priority icebox/backlogged bugs)
+8. **Move to next issue...**
 
 ## Response Templates
 
