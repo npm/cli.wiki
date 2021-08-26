@@ -38,7 +38,7 @@ If you're a new release manager, start by looking at the [release setup notes](h
     1. Fixes any inconsistencies (such as changing reviewer attribution) then `git commit --amend` (if needed)
     1. Run: `pull update` in order to push the release branch and update the target PR with the ammended commit
 - [ ] **3. Update Deps** 
-    1. Check outdated: `node . outdated` & `node . outdated -a --prod`
+    1. Check outdated: `node . outdated` & `node . outdated -a --omit=dev`
     1. Run: `node . install <pkg>@<version>`
     1. Run: `node ./scripts/bundle-and-gitignore-deps.js`
     1. Run: `git add -A && git commit -m '<pkg>@<version>'` 
