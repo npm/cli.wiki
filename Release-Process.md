@@ -60,8 +60,6 @@ If you're a new release manager, start by looking at the [release setup notes](h
 	* Run: `make publish`
 - [ ] **9. Update Dist Tags**
     1. Run: `node . dist-tag add npm@<version> latest`
-    1. Run: `node . dist-tag add npm@<version> lts`
-    1. Run: `node . dist-tag add npm@<version> next`
 - [ ] **10. Add release notes** - ref: [release x.x.x](https://github.com/npm/cli/releases)
 - [ ] [**11. Merge the release branch into `latest`**](#merge-the-release) (this automatically closes the PR)
 - [ ] **12. Post on Twitter** w/ ref to GitHub tag/changleog- ref: [new **post**](https://twitter.com/home)
