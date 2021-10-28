@@ -41,7 +41,7 @@ If you're a new release manager, start by looking at the [release setup notes](h
     1. Check outdated: `node . outdated` & `node . outdated -a --omit=dev`
     1. Run: `node . install <pkg>@<version>`
     1. Run: `node ./scripts/bundle-and-gitignore-deps.js`
-    1. Run: `git add -A && git commit -m '<pkg>@<version>'` 
+    1. Run: `git add -A && git commit -m 'deps: <pkg>@<version>'` 
 - [ ] **4. Make sure tests pass** ✅
     1. `node . t`
     1. `node . run smoke-tests`
