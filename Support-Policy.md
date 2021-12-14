@@ -9,7 +9,7 @@ The npm CLI project **does not** have designated LTS releases. The project only 
 
 ### Security Issues
 
-In the event of a security issue, the npm CLI project will backport security patches to any version of npm currently shipping with a [supported Node.js version](https://github.com/nodejs/LTS#lts-schedule1); That is to say, any Node.js version still in its "maintenance window". 
+In the event of a security issue, the npm CLI project will backport - when possible - security patches to any version of npm currently shipping with a [supported Node.js version](https://github.com/nodejs/LTS#lts-schedule1); That is to say, any Node.js version still in its "maintenance window". 
 
 ### Using Old Versions
 
