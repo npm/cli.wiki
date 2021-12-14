@@ -1,12 +1,11 @@
 ### Overview
 
-* When possible, it is optimal to have both a `latest` (stable) version of `npm` alongside the `next` version under the [`dist-tag`](https://docs.npmjs.com/cli/dist-tag) of `x.y-next`, where `x` and `y` are the semver-major and -minor components of that release's version
-* When issues are found in a `next-x` release, a new patch release will may be published and retagged as `next-x`, to eventually be promoted to `latest` on the following release date
 * The release cadence is optimized for _consistency_ – new releases happen every two-to-four weeks, on the same day of the week (Thursday)
-* Out-of-band releases can & do happen to address critical security bugs or patch a broken release
-* There is **only one** officially supported release branch: [`npm@6` (`latest`)](https://github.com/npm/cli) (ie. the latest/stable version of npm)
+* Out-of-band releases can & do happen to address critical security bugs or patch a broken release & we sometimes elect to skip weeks where there is competing priorities or vacation/OOO
+* There is **only one officially supported release branch**: [`npm@8` (`"latest"`)](https://github.com/npm/cli) (ie. the latest/stable version of npm)
+  * Our team does not support any LTS releases - you can read more about the versions of `npm` we support [here](https://github.com/npm/cli/wiki/Support-Policy).
 
-> **Note:** we're currently [shipping weekly releases](https://www.npmjs.com/package/npm?activeTab=versions) of `npm@7` every Thursday (& sometimes even more than once a week).
+> **Note:** we're currently [shipping weekly releases](https://www.npmjs.com/package/npm?activeTab=versions) of `npm@8` every Thursday (& sometimes even more than once a week).
 
 <hr>
 
