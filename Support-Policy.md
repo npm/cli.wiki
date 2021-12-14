@@ -12,7 +12,7 @@ In the event of a security issue, the npm CLI project will backport - when possi
 
 ### Using Old Versions
 
-Older versions of npm should continue to work with the `registry.npmjs.org` registry but may not support all of its latest features & reliability may degrade over time.
+Older versions of the npm CLI should continue to work with the npm Public Registry (ie. `registry.npmjs.org`) but may not support all of its latest features & reliability may degrade over time.
 
 ### Questions & Comments
 
