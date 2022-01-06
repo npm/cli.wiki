@@ -24,6 +24,19 @@ If you're a new release manager, start by looking at the [release setup notes](h
 
 <hr>
 
+### Publishing a new version of a workspace
+
+Until we have our processes ironed out, there are some manual steps when publishing a new release of a package in a workspace.
+
+1. Merge the relevant pull request
+1. `git pull` the `release-next` branch to update your local repo
+1. Run `npm version <major|minor|patch> -w workspaces/<workspace name>`, this will bump the version in the workspace and publish the new version, but it will _not_ commit the change to the workspace's `package.json` nor will it create a git tag
+1. Hand edit the root `package.json` and make the dependency range for the workspace dependency reflect the new version, i.e. if you publish `@npmcli/arborist@4.2.0` the dependencies in the root package.json should have `"@npmcli/arborist": "^4.2.0"`
+1. `git add package.json workspaces/<workspace name>/package.json`
+1. `git commit -m 'chore(release): <workspace name>@<new version>'`
+1. `git tag -a <workspace name>@<workspace version> -m <workspace name>@<workspace version>`
+1. `git push origin release-next`
+
 ### Quick Checklist
 
 - [ ] **1. Start a new release branch**.
