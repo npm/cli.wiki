@@ -44,12 +44,12 @@ Until we have our processes ironed out, there are some manual steps when publish
     1. Run: `git checkout release-next && git pull`
     1. Run: `node . run resetdeps`
 - [ ] **2. Pull in PRs**
-	1. Install the `pull` cli: `npm i -g @npmcli/pull`
-    1. Make sure the PR is against `release-next` and not `latest` (this will make it close purple instead of red)
-    1. Run: `pull <pull # OR url>`
-    1. Fixes any inconsistencies (such as changing reviewer attribution) then `git commit --amend` (if needed)
-    1. Run: `pull update` in order to push the release branch and update the target PR with the ammended commit
+    1. Make sure the PR is against `release-next` and not `latest`
+    1. Merge it using the GitHub UI, prefer using the "Squash and Merge" option
+    1. Run: `git pull` to update your local branch
 - [ ] **3. Update Deps** 
+> ⚠️ This is an optional step, the way we are handling the dependencies now is to open then via Pull Requests so ideally any dependencies update that needs to go out in a release should have been merged already at this point. Refer to these steps in case there are important last-minute dependencies updates that needs to go out along with the current release.
+
     1. Check outdated: `node . outdated` & `node . outdated -a --omit=dev`
     1. Run: `node . install <pkg>@<version>`
     1. Run: `node ./scripts/bundle-and-gitignore-deps.js`
@@ -58,6 +58,7 @@ Until we have our processes ironed out, there are some manual steps when publish
     1. `node . test-all`
     1. `node . run smoke-tests`
 - [ ] **5. Generate Changelog**
+        * Run: `git push origin release-next` (the changelog script will need to read commit data from GitHub, so any local changes should be pushed to the remote before running the next script).
 	* Run: `node ./scripts/changelog.js <commitish>` (ex. `<commitish>` should be a tag or SHA reference to the previous release)  
         * Copy output into `CHANGELOG.md`
         * Manually reformat & match style of historical updates
