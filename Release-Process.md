@@ -55,7 +55,7 @@ Until we have our processes ironed out, there are some manual steps when publish
     1. Run: `node ./scripts/bundle-and-gitignore-deps.js`
     1. Run: `git add -A && git commit -m 'deps: <pkg>@<version>'`
 - [ ] **4. Make sure tests pass** ✅
-    1. `node . test-all`
+    1. `node . run test-all`
     1. `node . run smoke-tests`
 - [ ] **5. Generate Changelog**
         * Run: `git push origin release-next` (the changelog script will need to read commit data from GitHub, so any local changes should be pushed to the remote before running the next script).
