@@ -75,8 +75,16 @@ Until we have our processes ironed out, there are some manual steps when publish
     1. Run: `node . dist-tag add npm@<version> latest`
 - [ ] **10. Add release notes** - ref: [release x.x.x](https://github.com/npm/cli/releases)
 - [ ] [**11. Merge the release branch into `latest`**](#merge-the-release) (this automatically closes the PR)
+```bash
+git checkout latest
+git fetch && git pull
+git merge --ff-only origin/release/vx.y.z
+git push origin latest --follow-tags
+```
 - [ ] **12. Post on Twitter** w/ ref to GitHub tag/changleog- ref: [new **post**](https://twitter.com/home)
 - [ ] [**13. Update Node.js**](#submitting-to-nodejs)
+    1. Open the **Create CLI Deps PR** action: https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml
+    2. Click `Run workflow` > `Run workflow` green confirmation button
 
 <hr>
 
@@ -140,9 +148,6 @@ next: X.X.X
 
 ### Submitting to Node.js
 
-1. Open the **Create CLI Deps PR** action: https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml
-2. Click `Run workflow` > `Run workflow` green confirmation button
-
 <details>
 <summary>Here's just a ref to the previous, manual way of handling the update</summary>
 Before starting, make sure that you're working from a clone of Node.js where:
@@ -155,16 +160,3 @@ Before starting, make sure that you're working from a clone of Node.js where:
 3. Once complete, go to [the npm fork of node](https://github.com/npm/node) & create a pull request, ensuring that the base of the PR is `node/master`.
 4. In the body of the PR, link to the release notes for that version.
 </details>
-
-<hr>
-
-### Merge the release
-
-#### Merge `release/x.y.z` into `latest`
-
-```bash
-git checkout latest
-git fetch && git pull
-git merge --ff-only origin/release/vx.y.z
-git push origin latest --follow-tags
-```
