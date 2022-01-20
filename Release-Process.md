@@ -57,12 +57,12 @@ Until we have our processes ironed out, there are some manual steps when publish
 - [ ] **4. Make sure tests pass** ✅
     1. `node . run test-all`
     1. `node . run smoke-tests`
-- [ ] **5. Generate Changelog** 📄
-        * Run: `git push origin release-next` (the changelog script will need to read commit data from GitHub, so any local changes should be pushed to the remote before running the next script).
-	* Run: `node ./scripts/changelog.js <commitish>` (ex. `<commitish>` should be a tag or SHA reference to the previous release)  
-        * Copy output into `CHANGELOG.md`
-        * Manually reformat & match style of historical updates
-        * Run: `git add CHANGELOG.md && git commit -m 'docs: changelog for v<MAJOR>.<MINOR>.<PATCH>'`
+- [ ] **5. Generate Changelog**
+    * Run: `git push origin release-next` (the changelog script will need to read commit data from GitHub, so any local changes should be pushed to the remote before running the next script).
+    * Run: `node ./scripts/changelog.js <commitish>` (ex. `<commitish>` should be a tag or SHA reference to the previous release)  
+    * Copy output into `CHANGELOG.md`
+    * Manually reformat & match style of historical updates
+    * Run: `git add CHANGELOG.md && git commit -m 'docs: changelog for v<MAJOR>.<MINOR>.<PATCH>'`
 - [ ] **6. Update Version**
 	* Run: `node . version <exact version number>|major|minor|patch`
 - [ ] **7. Push to GitHub**
