@@ -36,7 +36,7 @@ Until we have our processes ironed out, there are some manual steps when publish
 1. `git add package.json package-lock.json workspaces/<workspace name>/package.json`
 1. `git commit -m 'chore(release): <workspace name>@<new version>'`
 1. `git tag -a <workspace name>@<workspace version> -m <workspace name>@<workspace version>`
-1. `git push origin release-next`
+1. `git push origin release-next` --follow-tags
 
 ### Quick Checklist
 
