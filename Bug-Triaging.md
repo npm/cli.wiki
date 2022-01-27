@@ -44,8 +44,15 @@
 
 #### Create an RFC
 
+Not a bug:
 ```
 <authors_username> Thanks for filing this! Since this is working as intended, can you please open an [RFC issue](https://github.com/npm/rfcs) with some details on how you could/would like to see this changed?
+```
+
+New idea:
+```
+<author_username> Thanks for taking the time to share your idea! While new ideas are always appreciated I would please ask you to open an [issue or discussion in our RFC repo](https://github.com/npm/rfcs) instead since that's the right place in order to get more attention from the rest of the team and the community.
+
 ```
 
 #### npm ERR! cb() never called!
