@@ -62,11 +62,11 @@ Until we have our processes ironed out, there are some manual steps when publish
     * Run: `node ./scripts/changelog.js <commitish>` (ex. `<commitish>` should be a tag or SHA reference to the previous release)  
     * Copy output into `CHANGELOG.md`
     * Manually reformat & match style of historical updates
-    * Run: `git add CHANGELOG.md && git commit -m 'docs: changelog for v<MAJOR>.<MINOR>.<PATCH>'`
+    * Run: `git add CHANGELOG.md && git commit -m 'docs: changelog for vX.Y.Z'`
 - [ ] **6. Update Version**
 	* Run: `node . version <exact version number>|major|minor|patch`
 - [ ] **7. Push to GitHub**
-    * Run: `git push origin release-next:release/v<MAJOR>.<MINOR>.<PATCH>` (creates a release branch in the remote repo).
+    * Run: `git push origin release-next:release/vX.Y.Z` (creates a release branch in the remote repo).
     * Make a PR from this branch to `latest`, with the body being just the changelog for this version, with every entry on one line.
     * Ensure PR CI tests pass.
 - [ ] **8. Publish Package**
@@ -75,9 +75,10 @@ Until we have our processes ironed out, there are some manual steps when publish
     1. Run: `node . dist-tag add npm@<version> latest`
 - [ ] **10. Create a GitHub release**
     1. Go to [the new release page](https://github.com/npm/cli/releases)
-    1. Choose the `v<MAJOR>.<MINOR>.<PATCH>` tag
-    1. Make the title `v<MAJOR>.<MINOR>.<PATCH>`
-    1. Paste the contents of the PR into the body (pro tip: you can get that using the gh cli `gh pr view release/v<MAJOR>.<MINOR>.<PATCH> --json body | jq -r .body | pbcopy`)
+    1. Choose the `vX.Y.Z` tag
+    1. Make the title `vX.Y.Z`
+    1. Paste the contents of the PR into the body
+    1. **Or Run This**: `gh pr view releases/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z  --title "vX.Y.Z" --notes-file -`
 - [ ] [**11. Merge the release branch into `latest`**](#merge-the-release) (this automatically closes the PR)
 ```bash
 git checkout latest
