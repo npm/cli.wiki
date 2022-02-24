@@ -1,1 +1,0 @@
-[Article moved here](https://github.com/npm/cli/wiki/%22cb()-never-called%3F-Exit-handler-never-called%3F-I'm-having-the-same-problem!%22)
