@@ -36,7 +36,7 @@ Until we have our processes ironed out, there are some manual steps when publish
 1. `git add package.json package-lock.json workspaces/<workspace name>/package.json`
 1. `git commit -m 'deps: <workspace name>@<new version>'`
 1. `git tag -a <workspace name>@<workspace version> -m <workspace name>@<workspace version>`
-1. `git push origin release-next` --follow-tags
+1. `git push origin release-next --follow-tags`
 
 ### Quick Checklist
 
@@ -73,7 +73,11 @@ Until we have our processes ironed out, there are some manual steps when publish
 	* Run: `make publish`
 - [ ] **9. Update Dist Tags**
     1. Run: `node . dist-tag add npm@<version> latest`
-- [ ] **10. Add release notes** - ref: [release x.x.x](https://github.com/npm/cli/releases)
+- [ ] **10. Create a GitHub release**
+    1. Go to [the new release page](https://github.com/npm/cli/releases)
+    1. Choose the `v<MAJOR>.<MINOR>.<PATCH>` tag
+    1. Make the title `v<MAJOR>.<MINOR>.<PATCH>`
+    1. Paste the contents of the PR into the body (pro tip: you can get that using the gh cli `gh pr view release/v<MAJOR>.<MINOR>.<PATCH> --json body | jq -r .body | pbcopy`)
 - [ ] [**11. Merge the release branch into `latest`**](#merge-the-release) (this automatically closes the PR)
 ```bash
 git checkout latest
