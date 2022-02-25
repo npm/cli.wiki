@@ -1,1 +1,1 @@
-Many common problems can be solved by visiting [#troubleshooting on npm.community](https://npm.community/c/support/troubleshooting).
+For general support questions please open a topic over at [github.community](https://github.community).
