@@ -1,1 +1,1 @@
-[npm](https://npmjs.com) | [npm.community](https://npm.community)
+[npm docs](https://docs.npmjs.com) | [npm](https://npmjs.com) | [github.community](https://github.community)
