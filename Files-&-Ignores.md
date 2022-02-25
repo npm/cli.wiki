@@ -10,7 +10,7 @@ There is also a [detailed test suite](https://github.com/npm/npm/blob/master/tes
 
 The `"files"` array in `package.json` is an optional field. When present, it should be an array of entries to be included when publishing your package. It looks something like this:
 
-```json
+```js
 // package.json
 {
   "files": [
