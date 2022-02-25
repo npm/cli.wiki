@@ -1,4 +1,4 @@
-The following is a list of the standardized labels we use across our projects
+The following is a list of the standardized labels we use across our projects. A main list is kept here and is intended to sync across all our repos: https://github.com/npm/.github/blob/master/npm-cli/settings.yml.
 
 **Types**
 
