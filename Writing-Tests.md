@@ -39,14 +39,21 @@ t.test('test something', t => {
 ```
 
 If you need to mock modules (by modules I mean anything you `require`), you can use
-[require-inject](https://npmjs.com/package/require-inject). 
+[`tap.mock`](https://node-tap.org/docs/api/mocks/). 
 
 Using it looks like:
 ```js
-test('name-of-group-of-tests', t => {
-  cost gentlyRm = requireInject('../../path/to/module/being/tested.js', {
-    'mocked-module': {…mocked version…}
-    '../../path/to/mocked/module.js': {…mocked version…}
-  })
+// use t.mock() to require a module while replacing
+// its internal required modules for mocked replacements:
+const myModule = t.mock('../my-module', {
+  'fs': {
+    readFileSync: () => throw new Error('oh no')
+  },
+  '../util/my-helper.js': {
+    foo: () => 'bar'
+  }
 })
+
+// run tests, e.g:
+t.equal(myModule.fnThatUsesMyHelper(), 'bar')
 ```
