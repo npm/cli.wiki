@@ -40,6 +40,7 @@ Keeping it around until we iron out any potential issues with the new **release-
 
 1. Merge the `autorelease: pending` labeled pull request, auto updated by the **release-please** action
 1. `git pull` the `latest` branch to update your local repo
+1. Publish that workspace version: `npm publish -w <workspace name>`
 1. `node . run resetdeps` to ensure the `package-lock.json` is up to date as well
 1. Hand edit the root `package.json` and make the dependency range for the workspace dependency reflect the new version, i.e. if you publish `@npmcli/arborist@4.2.0` the dependencies in the root package.json should have `"@npmcli/arborist": "^4.2.0"`
 1. `git add package.json package-lock.json workspaces/<workspace name>/package.json`
