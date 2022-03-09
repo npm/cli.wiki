@@ -26,26 +26,32 @@ If you're a new release manager, start by looking at the [release setup notes](h
 
 ### Publishing a new version of a workspace
 
-#### Previous workspace release workflow
-Keeping it around until we iron out any potential issues with the new **release-please** based workflow
-> Until we have our processes ironed out, there are some manual steps when publishing a new release of a package in a workspace.
-> 1. Merge the relevant pull request
-> 1. `git pull` the `release-next` branch to update your local repo
-> 1. Run `npm version <major|minor|patch> -w workspaces/<workspace name>`, this will bump the version in the workspace and publish the new version, but it will _not_ commit the change to the workspace's `package.json` nor will it create a git tag
-> 1. Hand edit the root `package.json` and make the dependency range for the workspace dependency reflect the new version, i.e. if you publish `@npmcli/arborist@4.2.0` the dependencies in the root package.json should have `"@npmcli/arborist": "^4.2.0"`
-> 1. `git tag -a <workspace name>@<workspace version> -m <workspace name>@<workspace version>`
-> 1. `git push origin release-next --follow-tags`
+<details>
+<summary>Previous workspace release workflow for reference</summary>
+⚠️ Keeping it around until we iron out any potential issues with the new **release-please** based workflow.
 
-#### Current workspace release workflow
+1. OLD: Merge the relevant pull request
+1. OLD: `git pull` the `release-next` branch to update your local repo
+1. OLD: Run `npm version <major|minor|patch> -w workspaces/<workspace name>`, this will bump the version in the workspace and publish the new version, but it will _not_ commit the change to the workspace's `package.json` nor will it create a git tag
+1. OLD: Hand edit the root `package.json` and make the dependency range for the workspace dependency reflect the new version, i.e. if you publish `@npmcli/arborist@4.2.0` the dependencies in the root package.json should have `"@npmcli/arborist": "^4.2.0"`
+1. OLD: `git tag -a <workspace name>@<workspace version> -m <workspace name>@<workspace version>`
+1. OLD: `git push origin release-next --follow-tags`
 
-1. Merge the `autorelease: pending` labeled pull request, auto updated by the **release-please** action
+---
+</details>
+
+1. `gh pr -R npm/cli list -l "autorelease: pending"` to check for open/pending `release-please` PRs.
+1. Choose which one to tackle, note the PR number (we'll refer to it as `<pr-num>`) - it's the first item in the line, e.g: `#4500 chore: release...`
+1. `gh pr view <pr-num> -R npm/cli && gh pr diff <pr-num> -R npm/cli` to review the content of each PR.
+1. Review: check what branch it wants to land into, e.g: `wants to merge 1 commit into latest`. Look for any user comment or unexpected diff
+1. `gh pr merge -s <pr-num>` to merge in case everything looks OK. 
 1. `git pull origin latest` branch to update your local repo
-1. Publish that workspace version: `node . publish -w <workspace name>`
-1. Hand edit the root `package.json` and make the dependency range for the workspace dependency reflect the new version, i.e. if you publish `@npmcli/arborist@4.2.0` the dependencies in the root package.json should have `"@npmcli/arborist": "^4.2.0"`
+1. `node . publish -w <workspace name>` to publish that workspace version. You may want to use `--dry-run` to validate first.
+1. `node . pkg set dependencies.<workspace name>=^<new version>` to hand edit the root `package.json` and make the dependency range for the workspace dependency reflect the new version. 
 1. `node . run resetdeps` to ensure the `package-lock.json` is up to date as well
 1. `git add package.json package-lock.json`
-1. `git commit -m 'deps: <workspace name>@<new version>'`
-1. Keep the remote branch up-to-date: `git push origin latest`
+1. `git commit -m 'deps: <workspace name>@<new version>'` (run `git diff` in case you forgot name/version at this point)
+1. `git push origin latest` to keep the remote branch up-to-date.
 
 ### Quick Checklist
 
