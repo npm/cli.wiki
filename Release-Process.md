@@ -41,7 +41,7 @@ If you're a new release manager, start by looking at the [release setup notes](h
 </details>
 
 1. `gh pr -R npm/cli list -l "autorelease: pending"` to check for open/pending `release-please` PRs.
-1. Choose which one to tackle, note the PR number (we'll refer to it as `<pr-num>`) - it's the first item in the line, e.g: `#4500 chore: release...`
+1. Choose which one to tackle, note the PR number (we'll refer to it as `<pr-num>`) - it's the first item in the line, e.g: `#4500 chore: release...` (minus the `#` prefix)
 1. `gh pr view <pr-num> -R npm/cli && gh pr diff <pr-num> -R npm/cli` to review the content of each PR.
 1. Review: check what branch it wants to land into, e.g: `wants to merge 1 commit into latest`. Look for any user comment or unexpected diff
 1. `gh pr merge -s <pr-num>` to merge in case everything looks OK. 
