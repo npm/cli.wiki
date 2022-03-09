@@ -50,7 +50,7 @@ If you're a new release manager, start by looking at the [release setup notes](h
 1. `node . pkg set dependencies.<workspace name>=^<new version>` to hand edit the root `package.json` and make the dependency range for the workspace dependency reflect the new version. 
 1. `node . run resetdeps` to ensure the `package-lock.json` is up to date as well
 1. `git add package.json package-lock.json`
-1. `git commit -m 'deps: <workspace name>@<new version>'` (run `git diff` in case you forgot name/version at this point)
+1. `git commit -m 'deps: <workspace name>@<new version>'` (run `git diff --staged` in case you forgot name/version at this point)
 1. `git push origin latest` to keep the remote branch up-to-date.
 
 ### Quick Checklist
