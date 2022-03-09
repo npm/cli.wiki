@@ -27,7 +27,7 @@ If you're a new release manager, start by looking at the [release setup notes](h
 ### Publishing a new version of a workspace
 
 <details>
-<summary>Previous workspace release workflow for reference</summary>
+<summary><i>Previous workspace release workflow for reference</i></summary>
 ⚠️ Keeping it around until we iron out any potential issues with the new **release-please** based workflow.
 
 1. OLD: Merge the relevant pull request
