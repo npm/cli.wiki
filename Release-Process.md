@@ -99,12 +99,12 @@ If you're a new release manager, start by looking at the [release setup notes](h
     1. Make the title `vX.Y.Z`
     1. Paste the contents of the PR into the body
     1. **Or Run This**: `gh pr view releases/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z  --title "vX.Y.Z" --notes-file -`
-- [ ] [**11. Merge the release branch into `latest`**](#merge-the-release) (this automatically closes the PR)
+- [ ] [**11. Merge the release branch into `release-next`**] (temporary)
 ```bash
-git checkout latest
+git checkout release-next
 git fetch && git pull
-git merge --ff-only origin/release/vx.y.z
-git push origin latest --follow-tags
+git merge --ff-only latest
+git push origin release-next
 ```
 - [ ] **12. Post on Twitter** w/ ref to GitHub tag/changleog- ref: [new **post**](https://twitter.com/home)
 Twitter template
