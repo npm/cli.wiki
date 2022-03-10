@@ -54,77 +54,6 @@ If you're a new release manager, start by looking at the [release setup notes](h
 1. `git push origin latest` to keep the remote branch up-to-date.
 
 ### Quick Checklist
-<details>
-<summary><i>Previous checklist for using release-next branch</i></summary>
-⚠️ Keeping it around as a reference of how it used to work.
-
-- [ ] **1. Start a new release branch**.
-    1. Run: `git checkout release-next && git pull`
-    1. Run: `node . run resetdeps`
-- [ ] **2. Pull in PRs**
-    1. Make sure the PR is against `release-next` and not `latest`
-    1. Merge it using the GitHub UI, prefer using the "Squash and Merge" option
-    1. Run: `git pull` to update your local branch
-- [ ] **3. Update Deps** 
-> ⚠️ This is an optional step, the way we are handling the dependencies now is to open then via Pull Requests so ideally any dependencies update that needs to go out in a release should have been merged already at this point. Refer to these steps in case there are important last-minute dependencies updates that needs to go out along with the current release.
-
-    1. Check outdated: `node . outdated` & `node . outdated -a --omit=dev`
-    1. Run: `node . install <pkg>@<version>`
-    1. Run: `node ./scripts/bundle-and-gitignore-deps.js`
-    1. Run: `git add -A && git commit -m 'deps: <pkg>@<version>'`
-- [ ] **4. Make sure tests pass** ✅
-    1. `node . run test-all`
-    1. `node . run smoke-tests`
-- [ ] **5. Generate Changelog**
-    * Run: `git push origin release-next` (the changelog script will need to read commit data from GitHub, so any local changes should be pushed to the remote before running the next script).
-    * Run: `node ./scripts/changelog.js <commitish>` (ex. `<commitish>` should be a tag or SHA reference to the previous release)  
-    * Copy output into `CHANGELOG.md`
-    * Manually reformat & match style of historical updates
-    * Run: `git add CHANGELOG.md && git commit -m 'docs: changelog for vX.Y.Z'`
-- [ ] **6. Update Version**
-	* Run: `node . version <exact version number>|major|minor|patch`
-- [ ] **7. Push to GitHub**
-    * Run: `git push origin latest:release/vX.Y.Z` (creates a release branch in the remote repo).
-    * Make a PR from this branch to `latest`, with the body being just the changelog for this version, with every entry on one line.
-    * Ensure PR CI tests pass.
-- [ ] **8. Publish Package**
-	* Run: `make publish`
-- [ ] **9. Update Dist Tags**
-    1. Run: `node . dist-tag add npm@<version> latest`
-- [ ] **10. Create a GitHub release**
-    1. Go to [the new release page](https://github.com/npm/cli/releases)
-    1. Choose the `vX.Y.Z` tag
-    1. Make the title `vX.Y.Z`
-    1. Paste the contents of the PR into the body
-    1. **Or Run This**: `gh pr view releases/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z  --title "vX.Y.Z" --notes-file -`
-- [ ] [**11. Merge the release branch into `latest`**](#merge-the-release) (this automatically closes the PR)
-```bash
-git checkout latest
-git fetch && git pull
-git merge --ff-only origin/release/vX.Y.Z
-git push origin latest --follow-tags
-```
-- [ ] **12. Merge `latest` into `release-next`** (temporary, should retire along with the `release-next` branch)
-```bash
-git checkout release-next
-git fetch && git pull
-git merge --ff-only latest
-git push origin release-next
-```
-- [ ] **13. Post on Twitter** w/ ref to GitHub tag/changleog- ref: [new **post**](https://twitter.com/home)
-Twitter template
-```text
-New @npmjs release! DETAILS_ABOUT_THE_RELEASE
-
-latest: X.X.X
-next: X.X.X
-```
-- [ ] [**14. Update Node.js**](#submitting-to-nodejs)
-    1. Open the **Create CLI Deps PR** action: https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml
-    2. Click `Run workflow` > `Run workflow` green confirmation button
-
----
-</details>
 
 - [ ] **1. Checkout the latest branch and reset deps**.
     1. Run: `git checkout latest && git pull`
@@ -157,8 +86,8 @@ next: X.X.X
 - [ ] **6. Update Version**
 	* Run: `node . version <exact version number>|major|minor|patch`
 - [ ] **7. Push to GitHub**
-    * Run: `git push origin release-next:release/vX.Y.Z` (creates a release branch in the remote repo).
-    * Make a PR from this branch to `latest`, with the body being just the changelog for this version, with every entry on one line.
+    * Run: `git push origin latest:release/vX.Y.Z` (creates a release branch in the remote repo).
+    * Make a PR from this branch to `latest`, with the body being just the changelog and package.json for this version, with every entry on one line.
     * Ensure PR CI tests pass.
 - [ ] **8. Publish Package**
 	* Run: `make publish`
