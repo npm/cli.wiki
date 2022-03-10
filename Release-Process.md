@@ -87,7 +87,7 @@ If you're a new release manager, start by looking at the [release setup notes](h
 	* Run: `node . version <exact version number>|major|minor|patch`
 - [ ] **7. Push to GitHub**
     * Run: `git push origin latest:release/vX.Y.Z` (creates a release branch in the remote repo).
-    * Make a PR from this branch to `latest`, with the body being just the changelog and package.json for this version, with every entry on one line.
+    * Make a PR from this branch to `latest`, with the body being just the changelog for this version, with every entry on one line.
     * Ensure PR CI tests pass.
 - [ ] **8. Publish Package**
 	* Run: `make publish`
