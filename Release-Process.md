@@ -40,15 +40,15 @@ If you're a new release manager, start by looking at the [release setup notes](h
 ---
 </details>
 
-1. `gh pr -R npm/cli list -l "autorelease: pending"` to check for open/pending `release-please` PRs.
+1. Start from the checked out `npm/cli` repository.
+1. `gh pr list -l "autorelease: pending"` to check for open/pending `release-please` PRs.
 1. Choose which one to tackle, note the PR number (we'll refer to it as `<pr-num>`) - it's the first item in the line, e.g: `#4500 chore: release...` (minus the `#` prefix)
-1. `gh pr view <pr-num> -R npm/cli && gh pr diff <pr-num> -R npm/cli` to review the content of each PR.
-1. Review: check what branch it wants to land into, e.g: `wants to merge 1 commit into latest`. Look for any user comment or unexpected diff
+1. `gh pr view <pr-num>` and verify the commit targets `latest`, e.g. `wants to merge 1 commit into latest`. also check for user comments!
+1. `gh pr diff <pr-num>` and look for any unexpected changes.
 1. `gh pr merge -s <pr-num>` to merge in case everything looks OK. 
 1. `git pull origin latest` branch to update your local repo
 1. `node . publish -w <workspace name>` to publish that workspace version. You may want to use `--dry-run` to validate first.
-1. `node . pkg set dependencies.<workspace name>=^<new version>` to hand edit the root `package.json` and make the dependency range for the workspace dependency reflect the new version. **Note:** Make sure that the semver prefix character is not changed.
-1. `node . run resetdeps` to ensure the `package-lock.json` is up to date as well
+1. `node . install <workspace name>` to update the root `package.json` and `package-lock.json`.
 1. `git add package.json package-lock.json`
 1. `git commit -m 'deps: <workspace name>@<new version>'` (run `git diff --staged` in case you forgot name/version at this point)
 1. `git push origin latest` to keep the remote branch up-to-date.
