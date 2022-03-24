@@ -60,7 +60,7 @@ If you're a new release manager, start by looking at the [release setup notes](h
     1. Run: `node . run resetdeps`
 - [ ] **2. Pull in PRs**
     1. Make sure the PR is targeting `latest` and not something else.
-    1. `gh pr merge -s <pr-num>` OR merge it using the GitHub UI, prefer using the "Squash and Merge" option
+    1. Make a judgment call to either use `gh pr merge -m <pr-num>` OR `gh pr merge -s <pr-num>` based on the commits (prefer using the "Squash and Merge" option)
     1. Run: `git pull` to update your local branch
 
 <details>
