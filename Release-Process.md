@@ -26,20 +26,6 @@ If you're a new release manager, start by looking at the [release setup notes](h
 
 ### Publishing a new version of a workspace
 
-<details>
-<summary><i>Previous workspace release workflow for reference</i></summary>
-⚠️ Keeping it around until we iron out any potential issues with the new **release-please** based workflow.
-
-1. OLD: Merge the relevant pull request
-1. OLD: `git pull` the `release-next` branch to update your local repo
-1. OLD: Run `npm version <major|minor|patch> -w workspaces/<workspace name>`, this will bump the version in the workspace and publish the new version, but it will _not_ commit the change to the workspace's `package.json` nor will it create a git tag
-1. OLD: Hand edit the root `package.json` and make the dependency range for the workspace dependency reflect the new version, i.e. if you publish `@npmcli/arborist@4.2.0` the dependencies in the root package.json should have `"@npmcli/arborist": "^4.2.0"`
-1. OLD: `git tag -a <workspace name>@<workspace version> -m <workspace name>@<workspace version>`
-1. OLD: `git push origin release-next --follow-tags`
-
----
-</details>
-
 1. Start from the checked out `npm/cli` repository.
 1. `gh pr list -l "autorelease: pending"` to check for open/pending `release-please` PRs.
 1. Choose which one to tackle, note the PR number (we'll refer to it as `<pr-num>`) - it's the first item in the line, e.g: `#4500 chore: release...` (minus the `#` prefix)
@@ -78,11 +64,10 @@ If you're a new release manager, start by looking at the [release setup notes](h
     1. `node . run test-all`
     1. `node . run smoke-tests`
 - [ ] **5. Generate Changelog**
-    * Run: `git push origin latest` (the changelog script will need to read commit data from GitHub, so any local changes should be pushed to the remote before running the next script).
-    * Run: `node ./scripts/changelog.js <commitish>` (ex. `<commitish>` should be a tag or SHA reference to the previous release)  
-    * Copy output into `CHANGELOG.md`
-    * Manually reformat & match style of historical updates
-    * Run: `git add CHANGELOG.md && git commit -m 'docs: changelog for vX.Y.Z'`
+    * Run: `git push origin latest`
+    * Run: `node ./scripts/changelog.js --write-file`
+    * Open `CHANGELOG.md` and manually reformat & match style of historical updates
+    * Run: `git add CHANGELOG.md && git commit -m 'chore: changelog for vX.Y.Z'`
 - [ ] **6. Update Version**
 	* Run: `node . version <exact version number>|major|minor|patch`
 - [ ] **7. Push to GitHub**
@@ -94,11 +79,7 @@ If you're a new release manager, start by looking at the [release setup notes](h
 - [ ] **9. Update Dist Tags**
     1. Run: `node . dist-tag add npm@<version> latest`
 - [ ] **10. Create a GitHub release**
-    1. Go to [the new release page](https://github.com/npm/cli/releases)
-    1. Choose the `vX.Y.Z` tag
-    1. Make the title `vX.Y.Z`
-    1. Paste the contents of the PR into the body
-    1. **Or Run This**: `gh pr view releases/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z  --title "vX.Y.Z" --notes-file -`
+    * Run: `gh pr view releases/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z  --title "vX.Y.Z" --notes-file -`
 - [ ] **11. Merge the release branch into `release-next`** (temporary)
 ```bash
 git checkout release-next
@@ -117,20 +98,3 @@ next: X.X.X
 - [ ] [**13. Update Node.js**](#submitting-to-nodejs)
     1. Open the **Create CLI Deps PR** action: https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml
     2. Click `Run workflow` > `Run workflow` green confirmation button
-
-<hr>
-
-### Submitting to Node.js
-
-<details>
-<summary>Here's just a ref to the previous, manual way of handling the update</summary>
-Before starting, make sure that you're working from a clone of Node.js where:
-
-* a remote named `downstream` points at `https://github.com/nodejs/node.git`
-* a remote named `npm` points at `git@github.com:npm/node.git`
-
-1. Checkout a new branch for the release: `git checkout -b npm-x.y.z`
-2. Run through the steps in the [**Maintaining npm in Node.js**](https://github.com/nodejs/node/blob/master/doc/guides/maintaining-npm.md) doc.
-3. Once complete, go to [the npm fork of node](https://github.com/npm/node) & create a pull request, ensuring that the base of the PR is `node/master`.
-4. In the body of the PR, link to the release notes for that version.
-</details>
