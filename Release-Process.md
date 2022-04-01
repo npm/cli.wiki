@@ -65,19 +65,19 @@ If you're a new release manager, start by looking at the [release setup notes](h
     1. `node . run smoke-tests`
 - [ ] **5. Generate Changelog**
     * Run: `git push origin latest`
-    * Run: `node ./scripts/changelog.js --write-file`
+    * Run: `node ./scripts/changelog.js -w`
     * Open `CHANGELOG.md` and manually reformat & match style of historical updates
     * Run: `git add CHANGELOG.md && git commit -m 'chore: changelog for vX.Y.Z'`
 - [ ] **6. Update Version**
 	* Run: `node . version <exact version number>|major|minor|patch`
 - [ ] **7. Push to GitHub**
     * Run: `git push origin latest:release/vX.Y.Z` (creates a release branch in the remote repo).
-    * Run: `gh pr create -H release/vX.Y.Z -t "Release/vX.Y.Z" -b "$(node ./scripts/changelog.js --read-file)"` (creates a PR with the body set to the manually formatted relase notes from `CHANGELOG.md`)
-    * Run: `gh pr checks --watch` to watch the pending checks and ensure PR CI tests pass. 
+    * Run: `gh pr create -H release/vX.Y.Z -t "Release/vX.Y.Z" -b "$(node ./scripts/changelog.js -r)"` (creates a PR with the body set to the manually formatted relase notes from `CHANGELOG.md`)
+    * Run: `gh pr checks release/vX.Y.Z --watch` to watch the pending checks and ensure PR CI tests pass. 
 - [ ] **8. Publish Package**
 	* Run: `make publish`
 - [ ] **9. Update Dist Tags**
-    1. Run: `node . dist-tag add npm@<version> latest`
+    1. Run: `node . dist-tag add npm@X.Y.Z latest`
 - [ ] **10. Create a GitHub release**
     * Run: `gh pr view releases/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z  --title "vX.Y.Z" --notes-file -`
 - [ ] **11. Merge the release branch into `release-next`** (temporary)
