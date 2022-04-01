@@ -32,129 +32,129 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
 - [ ] **1. Pull the latest**
 
-    ```sh
-    git pull
-    ```
+  ```sh
+  git pull
+  ```
 
 - [ ] **2. Check for pending releases**
 
-    - [ ] List all pending releases
+  - [ ] List all pending releases
 
-        ```sh
-        gh pr list -l "autorelease: pending"
-        ```
+    ```sh
+    gh pr list -l "autorelease: pending"
+    ```
 
-    > ⚠️ There is a bug with `release-please` where CI is not creating proper releases. For now you can use the `release-please` cli to create these pull requests manually for workspaces that you know have changes:
+  > ⚠️ There is a bug with `release-please` where CI is not creating proper releases. For now you can use the `release-please` cli to create these pull requests manually for workspaces that you know have changes:
 
-    - [ ] **This is just for keeping the repo tidy.** Close any `autorelease: pending` PRs that are incorrect and delete the associated branch. You'll see that they have the wrong version number. 
+  - [ ] **This is just for keeping the repo tidy.** Close any `autorelease: pending` PRs that are incorrect and delete the associated branch. You'll see that they have the wrong version number.
 
-    - [ ] Look at all the latest commits for a workspace and see if it needs a release. It should be released if it has any non-`chore:` commits since the last tag.
+  - [ ] Look at all the latest commits for a workspace and see if it needs a release. It should be released if it has any non-`chore:` commits since the last tag.
 
-        ```sh
-        git log --format=%s "$(git describe --tags --abbrev=0 --match="<ws-name>*")"..HEAD workspaces/<ws-dir>
-        ```
+    ```sh
+    git log --format=%s "$(git describe --tags --abbrev=0 --match="<ws-name>*")"..HEAD workspaces/<ws-dir>
+    ```
 
-    - [ ] Run the `release-please` cli to generate a release PR. This operation needs a GitHub token which you can grab from your local copy of `gh` or [create a PAT with `repo: write` permissions](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token).
+  - [ ] Run the `release-please` cli to generate a release PR. This operation needs a GitHub token which you can grab from your local copy of `gh` or [create a PAT with `repo: write` permissions](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token).
 
-        ```sh
-        GH_TOKEN=$(npx js-yaml $HOME/.config/gh/hosts.yml | jq -r '.["github.com"].oauth_token')
-        npx release-please release-pr \
-            --token=$GH_TOKEN \
-            --release-type=node \
-            --repo-url=npm/cli \
-            --monorepo-tags \
-            --path="workspaces/<ws-dir>" \
-            --package-name="<ws-name>"
-            --component="<ws-name>"
-            --trace
-        ```
+    ```sh
+    GH_TOKEN=$(npx js-yaml $HOME/.config/gh/hosts.yml | jq -r '.["github.com"].oauth_token')
+    npx release-please release-pr \
+      --token=$GH_TOKEN \
+      --release-type=node \
+      --repo-url=npm/cli \
+      --monorepo-tags \
+      --path="workspaces/<ws-dir>" \
+      --package-name="<ws-name>"
+      --component="<ws-name>"
+      --trace
+    ```
 
-    - [ ] Repeat for each workspace as necessary. When you're done, return to view all the releases in step `2`.
+  - [ ] Repeat for each workspace as necessary. When you're done, return to view all the releases in step `2`.
 
 - [ ] **3. Review the release PRs**
 
-    - [ ] Choose which one to tackle, note the PR number. It's the first item in the output of `gh pr list` minus the `#` (e.g: `#4500 chore: ...`).
+  - [ ] Choose which one to tackle, note the PR number. It's the first item in the output of `gh pr list` minus the `#` (e.g: `#4500 chore: ...`).
 
-        ```sh
-        gh pr view <pr-num>
-        ```
+    ```sh
+    gh pr view <pr-num>
+    ```
 
-    - [ ] Verify that the PR is made against `latest`
+  - [ ] Verify that the PR is made against `latest`
 
-        ```sh
-        gh pr view <pr-num> --json baseRefName --jq .baseRefName
-        ```
+    ```sh
+    gh pr view <pr-num> --json baseRefName --jq .baseRefName
+    ```
 
-    - [ ] Review the PR for any comments or unexpected changes
+  - [ ] Review the PR for any comments or unexpected changes
 
-        ```sh
-        gh pr view <pr-num> --comments
-        gh pr diff <pr-num>
-        ```
+    ```sh
+    gh pr view <pr-num> --comments
+    gh pr diff <pr-num>
+    ```
 
-    - [ ] Verify that all PR checks passed
+  - [ ] Verify that all PR checks passed
 
-        ```sh
-        gh pr checks <pr-num>
-        ```
+    ```sh
+    gh pr checks <pr-num>
+    ```
 
-    > ⚠️ ⏳ Temporary workaround until `release-please` is [workspace aware](https://github.com/npm/template-oss/issues/59) since CI will fail if git status is not clean. This is mostly a reordering of the later steps to commit the `package*.json` before merging the PR.
+  > ⚠️ ⏳ Temporary workaround until `release-please` is [workspace aware](https://github.com/npm/template-oss/issues/59) since CI will fail if git status is not clean. This is mostly a reordering of the later steps to commit the `package*.json` before merging the PR.
 
-    - [ ] Checkout, install and commit the `package*.json` files
+  - [ ] Checkout, install and commit the `package*.json` files
 
-        ```sh
-        gh pr checkout <pr-num>
-        node . install <ws-name>
-        git add package.json package-lock.json && git commit -m 'deps: <workspace name>@<new version>'
-        git push -u origin HEAD
-        ```
+    ```sh
+    gh pr checkout <pr-num>
+    node . install <ws-name>
+    git add package.json package-lock.json && git commit -m 'deps: <workspace name>@<new version>'
+    git push -u origin HEAD
+    ```
 
-    - [ ] Verify that CI passes now. If everything passes then continue on, but **skip the install and commit step in section 4**.
+  - [ ] Verify that CI passes now. If everything passes then continue on, but **skip the install and commit step in section 4**.
 
-        ```sh
-        gh pr checks --watch
-        ```
+    ```sh
+    gh pr checks --watch
+    ```
 
-    - [ ] Switch back to latest branch
+  - [ ] Switch back to latest branch
 
-        ```sh
-        git checkout latest
-        ```
+    ```sh
+    git checkout latest
+    ```
 
 - [ ] **4. Merge release PRs**
 
-     - [ ] Merge the PR if everything looks OK
+   - [ ] Merge the PR if everything looks OK
 
-        ```sh
-        gh pr merge -s <pr-num>
-        ```
+    ```sh
+    gh pr merge -s <pr-num>
+    ```
 
-     - [ ] Update your local copy with the merged changes
+   - [ ] Update your local copy with the merged changes
 
-        ```sh
-        git pull origin latest
-        ```
+    ```sh
+    git pull origin latest
+    ```
 
-    - [ ] Publish the workspace, you may want to use `--dry-run` to validate first
+  - [ ] Publish the workspace, you may want to use `--dry-run` to validate first
 
-        ```sh
-        node . publish -w <ws-name>
-        ```
+    ```sh
+    node . publish -w <ws-name>
+    ```
 
-    > ⚠️ Skip these steps if you already completed them in the last section:
+  > ⚠️ Skip these steps if you already completed them in the last section:
 
-    - [ ] Update root `package.json` and `package-lock.json` and commit them. You can use `npm pkg get version -w <ws-name>` in case you forgot the version.
+  - [ ] Update root `package.json` and `package-lock.json` and commit them. You can use `npm pkg get version -w <ws-name>` in case you forgot the version.
 
-        ```sh
-        node . install <ws-name>
-        git add package.json package-lock.json && git commit -m 'deps: <ws-name>@<new-version>'
-        ```
+    ```sh
+    node . install <ws-name>
+    git add package.json package-lock.json && git commit -m 'deps: <ws-name>@<new-version>'
+    ```
 
 - [ ] **5. Update remote**
 
-    ```sh
-    git push origin latest
-    ```
+  ```sh
+  git push origin latest
+  ```
 
 <hr>
 
@@ -162,163 +162,167 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
 - [ ] **1. Checkout the latest branch and reset deps**
 
-    ```sh
-    git checkout latest && git pull
-    node . run resetdeps
-    ```
+  ```sh
+  git checkout latest && git pull
+  node . run resetdeps
+  ```
 
 - [ ] **2. Pull in PRs**
 
-    - [ ] Make sure the PR is targeting `latest` and not something else.
+  - [ ] Make sure the PR is targeting `latest` and not something else.
 
-    - [ ] Make a judgment call to either squash or rebase the PR. Prefer using squash unless PR has multiple conventional commits.
+  - [ ] Make a judgment call to either squash or rebase the PR. Prefer using squash unless PR has multiple conventional commits.
 
-    - [ ] **Squash**
+  - [ ] **Squash**
 
-        ```sh
-        gh pr merge -s <pr-num> && git pull
-        ```
+    ```sh
+    gh pr merge -s <pr-num> && git pull
+    ```
 
-    - [ ] **Rebase**
+  - [ ] **Rebase**
 
-        ```sh
-        gh pr merge -m <pr-num> && git pull
-        ```
+    ```sh
+    gh pr merge -m <pr-num> && git pull
+    ```
 
 - [ ] 3. **❓ Optional: Update Deps**
 
-    > ⚠️ This is an optional step, the way we are handling the dependencies now is to open then via Pull Requests so ideally any dependencies update that needs to go out in a release should have been merged already at this point. Refer to these steps in case there are important last-minute dependencies updates that needs to go out along with the current release.
+  <details>
+  <summary>Steps</summary>
+  
+  > ⚠️ This is an optional step, the way we are handling the dependencies now is to open then via Pull Requests so ideally any dependencies update that needs to go out in a release should have been merged already at this point. Refer to these steps in case there are important last-minute dependencies updates that needs to go out along with the current release.
 
-    - [ ] Check all deps
+  - [ ] Check all deps
 
-        ```sh
-        node . outdated
-        ```
+    ```sh
+    node . outdated
+    ```
 
-    - [ ] Check production deps
+  - [ ] Check production deps
 
-        ```sh
-        node . outdated -a --omit=dev
-        ```
-    
-    - [ ] Install and commit each dep
+    ```sh
+    node . outdated -a --omit=dev
+    ```
 
-        ```sh
-        node . install <pkg>@<version>
-        node ./scripts/bundle-and-gitignore-deps.js
-        git add -A && git commit -m 'deps: <pkg>@<version>'
-        git push origin latest
-        ```
+  - [ ] Install and commit each dep
+
+    ```sh
+    node . install <pkg>@<version>
+    node ./scripts/bundle-and-gitignore-deps.js
+    git add -A && git commit -m 'deps: <pkg>@<version>'
+    git push origin latest
+    ```
+  </details>
 
 - [ ] **4. Make sure tests/lint pass**
 
-    ```sh
-    node . run test-all
-    node . run smoke-tests
-    node . run lint-all
-    ```
+  ```sh
+  node . run test-all
+  node . run smoke-tests
+  node . run lint-all
+  ```
 
 - [ ] **5. Generate Changelog**
 
-    - [ ] Push commits needed to generate the changelog
+  - [ ] Push commits needed to generate the changelog
 
-        ```sh
-        git push origin latest
-        ```
+    ```sh
+    git push origin latest
+    ```
 
-    - [ ] Write release notes to `CHANGELOG.md`
+  - [ ] Write release notes to `CHANGELOG.md`
 
-        ```sh
-        node ./scripts/changelog.js -w
-        ```
+    ```sh
+    node ./scripts/changelog.js -w
+    ```
 
-    - [ ] Open `CHANGELOG.md` and manually reformat to match style of historical updates
+  - [ ] Open `CHANGELOG.md` and manually reformat to match style of historical updates
 
-    - [ ] Commit `CHANGELOG.md` updates
+  - [ ] Commit `CHANGELOG.md` updates
 
-        ```sh
-        git add CHANGELOG.md && git commit -m 'chore: changelog for vX.Y.Z'
-        ```
+    ```sh
+    git add CHANGELOG.md && git commit -m 'chore: changelog for vX.Y.Z'
+    ```
 
 - [ ] **6. Update Version**
 
-    ```sh
-    node . version X.Y.Z
-    ```
+  ```sh
+  node . version X.Y.Z
+  ```
 
 - [ ] **7. Push to GitHub**
 
-    - [ ] Create a release branch in the remote repo
+  - [ ] Create a release branch in the remote repo
 
-        ```sh
-        git push origin latest:release/vX.Y.Z
-        ```
+    ```sh
+    git push origin latest:release/vX.Y.Z
+    ```
 
-    - [ ] Create a PR with the body set to the manually formatted release notes from `CHANGELOG.md` 
+  - [ ] Create a PR with the body set to the manually formatted release notes from `CHANGELOG.md`
 
-        ```sh
-        gh pr create -H release/vX.Y.Z -t "Release/vX.Y.Z" -b "$(node ./scripts/changelog.js -r)"
-        ```
+    ```sh
+    gh pr create -H release/vX.Y.Z -t "Release/vX.Y.Z" -b "$(node ./scripts/changelog.js -r)"
+    ```
 
-    - [ ] Ensure PR CI checks pass 
+  - [ ] Ensure PR CI checks pass
 
-        ```sh
-        gh pr checks release/vX.Y.Z --watch
-        ```
+    ```sh
+    gh pr checks release/vX.Y.Z --watch
+    ```
 
 - [ ] **8. Publish Package**
 
-	```sh
-    make publish
-    ```
+  ```sh
+  make publish
+  ```
 
 - [ ] **9. Update Dist Tag**
 
-    - [ ] **❓ Optional:** install via version to see how it runs locally before tagging
+  - [ ] **❓ Optional:** install via version to see how it runs locally before tagging
 
-        ```sh
-        npm i -g npm@X.Y.Z
-        ```
+    ```sh
+    npm i -g npm@X.Y.Z
+    ```
 
-    - [ ] Set version to `latest` dist tag
+  - [ ] Set version to `latest` dist tag
 
-        ```sh
-        node . dist-tag add npm@X.Y.Z latest
-        ```
+    ```sh
+    node . dist-tag add npm@X.Y.Z latest
+    ```
 
 - [ ] **10. Create a GitHub release**
 
-    - [ ] Create a GitHub release with the notes set to the body of the PR
-    
-        ```sh
-        gh pr view releases/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z --title "vX.Y.Z" --notes-file -
-        ```
+  - [ ] Create a GitHub release with the notes set to the body of the PR
+
+    ```sh
+    gh pr view releases/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z --title "vX.Y.Z" --notes-file -
+    ```
 
 - [ ] **11. ⏳ Temporary: Merge the release branch into `release-next`**
 
-    ```sh
-    git checkout release-next
-    git fetch && git pull
-    git merge --ff-only latest
-    git push origin release-next
-    ```
+  ```sh
+  git checkout release-next
+  git fetch && git pull
+  git merge --ff-only latest
+  git push origin release-next
+  ```
 
 - [ ] **12. [Post on Twitter](https://twitter.com/home)**
 
-    ```text
-    New @npmjs release!
-        
-    <LINK_TO_CHANGELOG>
-        
-    <DETAILS_ABOUT_THE_RELEASE>
+  ```text
+  New @npmjs release!
 
-    latest: X.X.X
-    ```
+  <LINK_TO_CHANGELOG>
+
+  <DETAILS_ABOUT_THE_RELEASE>
+
+  latest: X.X.X
+  ```
 
 - [ ] **13. Update Node.js**
 
-    - [ ] Trigger the [**Create CLI Deps PR** action](https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml) (use the default input of `latest`)
+  - [ ] Trigger the [**Create CLI Deps PR** action](https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml) (use the default input of `latest`)
 
-        ```sh
-        gh workflow run create-cli-deps-pr.yml
-        ```
+    ```sh
+    gh workflow run create-cli-deps-pr.yml
+    ```
