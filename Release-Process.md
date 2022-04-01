@@ -82,7 +82,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
     - [ ] Verify that the PR is made against `latest`
 
         ```sh
-        gh pr view <pr-num> --json baseRefName | jq -r .baseRefName
+        gh pr view <pr-num> --json baseRefName --jq .baseRefName
         ```
 
     - [ ] Review the PR for any comments or unexpected changes
@@ -109,7 +109,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
         git push -u origin HEAD
         ```
 
-    - [ ] Verify that CI passes now. If everything passes then continue on, but **skip the install and commit steps**.
+    - [ ] Verify that CI passes now. If everything passes then continue on, but **skip the install and commit step in section 4**.
 
         ```sh
         gh pr checks --watch
@@ -143,7 +143,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
     > ⚠️ Skip these steps if you already completed them in the last section:
 
-    - [ ] Update root `package.json` and `package-lock.json` and commit. You can use `npm pkg get version -w <ws-name>` in case you forgot the version.
+    - [ ] Update root `package.json` and `package-lock.json` and commit them. You can use `npm pkg get version -w <ws-name>` in case you forgot the version.
 
         ```sh
         node . install <ws-name>
