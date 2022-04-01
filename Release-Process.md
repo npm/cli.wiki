@@ -35,7 +35,7 @@ Start from your local copy of `npm/cli#latest`
     - _it's the first item in the line minus the `#` (e.g: `#4500 chore: ...`)_
 1. `gh pr view <pr-num>`
     - _verify the commit targets `latest` (e.g: `wants to merge 1 commit into latest`)_
-    - _also check for user comments!_
+    - _also check for user comments with `--comments`_
 1. `gh pr diff <pr-num>`
     - _look for any unexpected changes_
 1. `gh pr checks <pr-num>`
