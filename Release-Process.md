@@ -98,7 +98,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
         gh pr checks <pr-num>
         ```
 
-    > ⚠️ Temporary workaround until `release-please` is [workspace aware](https://github.com/npm/template-oss/issues/59) since CI will fail if git status is not clean. This is mostly a reordering of the later steps to commit the `package*.json` before merging the PR.
+    > ⚠️ ⏳ Temporary workaround until `release-please` is [workspace aware](https://github.com/npm/template-oss/issues/59) since CI will fail if git status is not clean. This is mostly a reordering of the later steps to commit the `package*.json` before merging the PR.
 
     - [ ] Checkout, install and commit the `package*.json` files
 
@@ -185,7 +185,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
         gh pr merge -m <pr-num> && git pull
         ```
 
-- [ ] 3. **❔ Optional: Update Deps**
+- [ ] 3. **❓ Optional: Update Deps**
 
     > ⚠️ This is an optional step, the way we are handling the dependencies now is to open then via Pull Requests so ideally any dependencies update that needs to go out in a release should have been merged already at this point. Refer to these steps in case there are important last-minute dependencies updates that needs to go out along with the current release.
 
@@ -274,7 +274,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
 - [ ] **9. Update Dist Tag**
 
-    - [ ] **❔ Optional:** install via version to see how it runs locally before tagging
+    - [ ] **❓ Optional:** install via version to see how it runs locally before tagging
 
         ```sh
         npm i -g npm@X.Y.Z
@@ -294,7 +294,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
         gh pr view releases/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z --title "vX.Y.Z" --notes-file -
         ```
 
-- [ ] **11. Merge the release branch into `release-next`** (temporary)
+- [ ] **11. ⏳ Temporary: Merge the release branch into `release-next`**
 
     ```sh
     git checkout release-next
