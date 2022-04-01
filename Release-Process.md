@@ -123,13 +123,13 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
 - [ ] **4. Merge release PRs**
 
-   - [ ] Merge the PR if everything looks OK
+  - [ ] Merge the PR if everything looks OK
 
     ```sh
     gh pr merge -s <pr-num>
     ```
 
-   - [ ] Update your local copy with the merged changes
+  - [ ] Update your local copy with the merged changes
 
     ```sh
     git pull origin latest
