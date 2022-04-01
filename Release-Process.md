@@ -24,7 +24,7 @@ If you're a new release manager, start by looking at the [release setup notes](h
 
 <hr>
 
-### Publishing a new version of a workspace
+### Publishing a workspace
 
 1. Start from the checked out `npm/cli` repository.
 1. `gh pr list -l "autorelease: pending"` to check for open/pending `release-please` PRs.
@@ -39,62 +39,92 @@ If you're a new release manager, start by looking at the [release setup notes](h
 1. `git commit -m 'deps: <workspace name>@<new version>'` (run `git diff --staged` in case you forgot name/version at this point)
 1. `git push origin latest` to keep the remote branch up-to-date.
 
-### Quick Checklist
+<hr>
 
-- [ ] **1. Checkout the latest branch and reset deps**.
-    1. Run: `git checkout latest && git pull`
-    1. Run: `node . run resetdeps`
+### Publishing the `cli`
+
+- [ ] **1. Checkout the latest branch and reset deps**
+    ```shell=
+    git checkout latest && git pull
+    node . run resetdeps
+    ```
+
 - [ ] **2. Pull in PRs**
     1. Make sure the PR is targeting `latest` and not something else.
-    1. Make a judgment call to either use `gh pr merge -m <pr-num>` OR `gh pr merge -s <pr-num>` based on the commits (prefer using the "Squash and Merge" option)
+    1. Make a judgment call to either squash or rebase the PR (prefer using squash)
+        - Squash: `gh pr merge -s <pr-num>` 
+        - Rebase: `gh pr merge -r <pr-num>`
     1. Run: `git pull` to update your local branch
 
-<details>
-<summary> <strong>3. Update Deps</strong> (optional step)</summary>
+- [ ] 3. **Update Deps** (optional)
+    <details>
+    <summary>Steps</summary>
 
-> ⚠️ This is an optional step, the way we are handling the dependencies now is to open then via Pull Requests so ideally any dependencies update that needs to go out in a release should have been merged already at this point. Refer to these steps in case there are important last-minute dependencies updates that needs to go out along with the current release.
+    > ⚠️ This is an optional step, the way we are handling the dependencies now is to open then via Pull Requests so ideally any dependencies update that needs to go out in a release should have been merged already at this point. Refer to these steps in case there are important last-minute dependencies updates that needs to go out along with the current release.
 
-    1. Check outdated: `node . outdated` & `node . outdated -a --omit=dev`
+    1. Check outdated:
+        - All: `node . outdated`
+        - Production: `node . outdated -a --omit=dev`
     1. Run: `node . install <pkg>@<version>`
     1. Run: `node ./scripts/bundle-and-gitignore-deps.js`
     1. Run: `git add -A && git commit -m 'deps: <pkg>@<version>'`
-</details>
+    </details>
 
-- [ ] **4. Make sure tests pass** ✅
-    1. `node . run test-all`
-    1. `node . run smoke-tests`
+- [ ] **4. Make sure tests/lint pass**
+    - `node . run test-all`
+    - `node . run smoke-tests`
+    - `node . run lint-all`
+
 - [ ] **5. Generate Changelog**
-    * Run: `git push origin latest`
-    * Run: `node ./scripts/changelog.js -w`
-    * Open `CHANGELOG.md` and manually reformat & match style of historical updates
-    * Run: `git add CHANGELOG.md && git commit -m 'chore: changelog for vX.Y.Z'`
+    * `git push origin latest`
+        - _commits need to be pushed to generate the changelog_
+    * `node ./scripts/changelog.js -w`
+        - _writes release notes to `CHANGELOG.md`_
+    * Open `CHANGELOG.md` and manually reformat to match style of historical updates
+    * `git add CHANGELOG.md && git commit -m 'chore: changelog for vX.Y.Z'`
+
 - [ ] **6. Update Version**
-	* Run: `node . version <exact version number>|major|minor|patch`
+	* `node . version X.Y.Z`
+        - _this updates and commits the AUTHORS if necessary_
+
 - [ ] **7. Push to GitHub**
-    * Run: `git push origin latest:release/vX.Y.Z` (creates a release branch in the remote repo).
-    * Run: `gh pr create -H release/vX.Y.Z -t "Release/vX.Y.Z" -b "$(node ./scripts/changelog.js -r)"` (creates a PR with the body set to the manually formatted relase notes from `CHANGELOG.md`)
-    * Run: `gh pr checks release/vX.Y.Z --watch` to watch the pending checks and ensure PR CI tests pass. 
+    * `git push origin latest:release/vX.Y.Z`
+        - _creates a release branch in the remote repo_
+    * `gh pr create -H release/vX.Y.Z -t "Release/vX.Y.Z" -b "$(node ./scripts/changelog.js -r)"`
+        - _creates a PR with the body set to the manually formatted relase notes from `CHANGELOG.md`_
+    * `gh pr checks release/vX.Y.Z --watch`
+        - _watch the pending checks and ensure PR CI tests pass_
+
 - [ ] **8. Publish Package**
-	* Run: `make publish`
-- [ ] **9. Update Dist Tags**
-    1. Run: `node . dist-tag add npm@X.Y.Z latest`
+	* `make publish`
+
+- [ ] **9. Update Dist Tag**
+    - `node . dist-tag add npm@X.Y.Z latest`
+        - if you want to run `npm i -g npm@X.Y.Z` to see how it runs locally before promoting, this is the last chance to do so
+
 - [ ] **10. Create a GitHub release**
-    * Run: `gh pr view releases/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z  --title "vX.Y.Z" --notes-file -`
+    * `gh pr view releases/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z  --title "vX.Y.Z" --notes-file -`
+
 - [ ] **11. Merge the release branch into `release-next`** (temporary)
-```bash
+```sh
 git checkout release-next
 git fetch && git pull
 git merge --ff-only latest
 git push origin release-next
 ```
-- [ ] **12. Post on Twitter** w/ ref to GitHub tag/changleog- ref: [new **post**](https://twitter.com/home)
-Twitter template
-```text
-New @npmjs release! DETAILS_ABOUT_THE_RELEASE
+
+- [ ] **12. [Post on Twitter](https://twitter.com/home)**
+```
+New @npmjs release!
+    
+<LINK_TO_CHANGELOG>
+    
+<DETAILS_ABOUT_THE_RELEASE>
 
 latest: X.X.X
-next: X.X.X
 ```
-- [ ] [**13. Update Node.js**](#submitting-to-nodejs)
-    * Run: `gh workflow run create-cli-deps-pr.yml`
-    * This will create trigger the [**Create CLI Deps PR** action](https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml)
+
+- [ ] **13. Update Node.js**
+    * `gh workflow run create-cli-deps-pr.yml`
+        - This will create trigger the [**Create CLI Deps PR** action](https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml)
+
