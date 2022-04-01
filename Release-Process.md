@@ -105,7 +105,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
     ```sh
     gh pr checkout <pr-num>
     node . install <ws-name>
-    git add package.json package-lock.json && git commit -m 'deps: <workspace name>@<new version>'
+    git add package.json package-lock.json && git commit -m 'deps: <ws-name>@<ws-version>'
     git push -u origin HEAD
     ```
 
@@ -147,7 +147,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
     ```sh
     node . install <ws-name>
-    git add package.json package-lock.json && git commit -m 'deps: <ws-name>@<new-version>'
+    git add package.json package-lock.json && git commit -m 'deps: <ws-name>@<ws-version>'
     ```
 
 - [ ] **5. Update remote**
@@ -295,7 +295,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
   - [ ] Create a GitHub release with the notes set to the body of the PR
 
     ```sh
-    gh pr view releases/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z --title "vX.Y.Z" --notes-file -
+    gh pr view release/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z --title "vX.Y.Z" --notes-file -
     ```
 
 - [ ] **11. ⏳ Temporary: Merge the release branch into `release-next`**
@@ -312,11 +312,11 @@ Note that `<ws-name>` is the full name of the package, including scope.
   ```text
   New @npmjs release!
 
-  <LINK_TO_CHANGELOG>
+  <link-to-github-release>
 
-  <DETAILS_ABOUT_THE_RELEASE>
+  <details-about-release>
 
-  latest: X.X.X
+  latest: X.Y.Z
   ```
 
 - [ ] **13. Update Node.js**
