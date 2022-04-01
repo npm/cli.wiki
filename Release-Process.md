@@ -248,11 +248,11 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
 - [ ] **7. Push to GitHub**
 
-    - [ ] **a**: Create a release branch in the remote repo 
+    - [ ] Create a release branch in the remote repo
 
-    ```sh
-    git push origin latest:release/vX.Y.Z
-    ```
+        ```sh
+        git push origin latest:release/vX.Y.Z
+        ```
 
     - [ ] **b**: Create a PR with the body set to the manually formatted release notes from `CHANGELOG.md` 
 
