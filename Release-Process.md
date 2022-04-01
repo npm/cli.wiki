@@ -56,7 +56,7 @@ Start from your local copy of `npm/cli#latest`
 1. `node . install <ws-name>`
     - _this will update the root `package.json` and `package-lock.json`_
 1. `git add package.json package-lock.json && git commit -m 'deps: <workspace name>@<new version>'`
-    - _run `npm pkg get version -w <ws-name>` in case you forgot version at this point_
+    - _`npm pkg get version -w <ws-name>` in case you forgot the version_
 1. `git push origin latest`
     - _keep the remote branch up-to-date_
 
@@ -72,10 +72,11 @@ Start from your local copy of `npm/cli#latest`
 
 - [ ] **2. Pull in PRs**
     - Make sure the PR is targeting `latest` and not something else.
-    - Make a judgment call to either squash or rebase the PR (prefer using squash)
+    - Make a judgment call to either squash or rebase the PR. Prefer using squash unless PR has multiple conventional commits:
         - Squash: `gh pr merge -s <pr-num>` 
         - Rebase: `gh pr merge -r <pr-num>`
-    - Run: `git pull` to update your local branch
+    - `git pull`
+        - _update your local branch_
 
 - [ ] 3. **Update Deps** (optional)
     <details>
@@ -86,15 +87,17 @@ Start from your local copy of `npm/cli#latest`
     - Check outdated:
         - All: `node . outdated`
         - Production: `node . outdated -a --omit=dev`
-    - Run: `node . install <pkg>@<version>`
-    - Run: `node ./scripts/bundle-and-gitignore-deps.js`
-    - Run: `git add -A && git commit -m 'deps: <pkg>@<version>'`
+    - `node . install <pkg>@<version>`
+    - `node ./scripts/bundle-and-gitignore-deps.js`
+    - `git add -A && git commit -m 'deps: <pkg>@<version>'`
     </details>
 
 - [ ] **4. Make sure tests/lint pass**
-    - `node . run test-all`
-    - `node . run smoke-tests`
-    - `node . run lint-all`
+    ```sh
+    node . run test-all
+    node . run smoke-tests
+    node . run lint-all
+    ```
 
 - [ ] **5. Generate Changelog**
     - `git push origin latest`
@@ -106,7 +109,7 @@ Start from your local copy of `npm/cli#latest`
 
 - [ ] **6. Update Version**
 	* `node . version X.Y.Z`
-        - _this updates and commits the AUTHORS if necessary_
+        - _this updates and commits `AUTHORS` if necessary_
 
 - [ ] **7. Push to GitHub**
     - `git push origin latest:release/vX.Y.Z`
@@ -117,14 +120,22 @@ Start from your local copy of `npm/cli#latest`
         - _watch the pending checks and ensure PR CI tests pass_
 
 - [ ] **8. Publish Package**
-	* `make publish`
+
+	```
+    make publish
+    ```
 
 - [ ] **9. Update Dist Tag**
-    - `node . dist-tag add npm@X.Y.Z latest`
-        - _if you want to run `npm i -g npm@X.Y.Z` to see how it runs locally before promoting, this is the last chance to do so_
+    - _**⚠️ optional**: `npm i -g npm@X.Y.Z` to see how it runs locally before tagging_
+    ```
+    node . dist-tag add npm@X.Y.Z latest
+    ```
 
 - [ ] **10. Create a GitHub release**
-    - `gh pr view releases/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z  --title "vX.Y.Z" --notes-file -`
+
+    ```sh
+    gh pr view releases/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z --title "vX.Y.Z" --notes-file -
+    ```
 
 - [ ] **11. Merge the release branch into `release-next`** (temporary)
     ```sh
@@ -147,5 +158,5 @@ Start from your local copy of `npm/cli#latest`
 
 - [ ] **13. Update Node.js**
     - `gh workflow run create-cli-deps-pr.yml`
-        - This will create trigger the [**Create CLI Deps PR** action](https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml)
+        - _This will create trigger the [**Create CLI Deps PR** action](https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml)_
 
