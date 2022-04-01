@@ -65,20 +65,29 @@ Start from your local copy of `npm/cli#latest`
 ### Publishing the `cli`
 
 - [ ] **1. Checkout the latest branch and reset deps**
-    ```shell=
-    git checkout latest && git pull
-    node . run resetdeps
-    ```
+
+```sh
+git checkout latest && git pull
+node . run resetdeps
+```
 
 - [ ] **2. Pull in PRs**
-    - Make sure the PR is targeting `latest` and not something else.
-    - Make a judgment call to either squash or rebase the PR. Prefer using squash unless PR has multiple conventional commits:
-        - Squash: `gh pr merge -s <pr-num>` 
-        - Rebase: `gh pr merge -r <pr-num>`
-    - `git pull`
-        - _update your local branch_
+
+    - [ ] Make sure the PR is targeting `latest` and not something else.
+    - [ ] Make a judgment call to either squash or rebase the PR. Prefer using squash unless PR has multiple conventional commits.
+
+    - [ ] **Squash**
+    ```
+    gh pr merge -s <pr-num> && git pull
+    ```
+
+    > **Rebase**
+    ```
+    gh pr merge -m <pr-num> && git pull
+    ```
 
 - [ ] 3. **Update Deps** (optional)
+
     <details>
     <summary>Steps</summary>
 
@@ -93,6 +102,7 @@ Start from your local copy of `npm/cli#latest`
     </details>
 
 - [ ] **4. Make sure tests/lint pass**
+
     ```sh
     node . run test-all
     node . run smoke-tests
@@ -100,12 +110,23 @@ Start from your local copy of `npm/cli#latest`
     ```
 
 - [ ] **5. Generate Changelog**
-    - `git push origin latest`
-        - _commits need to be pushed to generate the changelog_
-    - `node ./scripts/changelog.js -w`
-        - _writes release notes to `CHANGELOG.md`_
-    - Open `CHANGELOG.md` and manually reformat to match style of historical updates
-    - `git add CHANGELOG.md && git commit -m 'chore: changelog for vX.Y.Z'`
+
+    > _commits need to be pushed to generate the changelog_
+    ```
+    git push origin latest
+    ```
+    
+    > writes release notes to `CHANGELOG.md`
+    ```
+    node ./scripts/changelog.js -w
+    ```
+    
+        
+    Open `CHANGELOG.md` and manually reformat to match style of historical updates
+
+    ```
+    git add CHANGELOG.md && git commit -m 'chore: changelog for vX.Y.Z'
+    ```
 
 - [ ] **6. Update Version**
 	* `node . version X.Y.Z`
