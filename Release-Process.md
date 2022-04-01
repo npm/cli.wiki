@@ -72,8 +72,8 @@ If you're a new release manager, start by looking at the [release setup notes](h
 	* Run: `node . version <exact version number>|major|minor|patch`
 - [ ] **7. Push to GitHub**
     * Run: `git push origin latest:release/vX.Y.Z` (creates a release branch in the remote repo).
-    * Make a PR from this branch to `latest`, with the body being just the changelog for this version, with every entry on one line.
-    * Ensure PR CI tests pass.
+    * Run: `gh pr create -H release/vX.Y.Z -t "Release/vX.Y.Z" -b "$(node ./scripts/changelog.js --read-file)"` (creates a PR with the body set to the manually formatted relase notes from `CHANGELOG.md`)
+    * Run: `gh pr checks --watch` to watch the pending checks and ensure PR CI tests pass. 
 - [ ] **8. Publish Package**
 	* Run: `make publish`
 - [ ] **9. Update Dist Tags**
@@ -96,5 +96,5 @@ latest: X.X.X
 next: X.X.X
 ```
 - [ ] [**13. Update Node.js**](#submitting-to-nodejs)
-    1. Open the **Create CLI Deps PR** action: https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml
-    2. Click `Run workflow` > `Run workflow` green confirmation button
+    * Run: `gh workflow run create-cli-deps-pr.yml`
+    * This will create trigger the [**Create CLI Deps PR** action](https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml)
