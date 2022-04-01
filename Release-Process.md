@@ -30,18 +30,35 @@ Start from your local copy of `npm/cli#latest`
 
 1. `git pull` 
 1. `gh pr list -l "autorelease: pending"`
-    _to check for open/pending `release-please` PRs_
-1. Choose which one to tackle, note the PR number (we'll refer to it as `<pr-num>`) - it's the first item in the line, e.g: `#4500 chore: release...` (minus the `#` prefix)
+    - _to check for open/pending `release-please` PRs_
+1. Choose which one to tackle, note the PR number
+    - _it's the first item in the line minus the `#` (e.g: `#4500 chore: ...`)_
 1. `gh pr view <pr-num>`
-    - _verify the commit targets `latest` (eg `wants to merge 1 commit into latest`). also check for user comments!_
-1. `gh pr diff <pr-num>` and look for any unexpected changes.
-1. `gh pr merge -s <pr-num>` to merge in case everything looks OK. 
-1. `git pull origin latest` branch to update your local repo
-1. `node . publish -w <workspace name>` to publish that workspace version. You may want to use `--dry-run` to validate first.
-1. `node . install <workspace name>` to update the root `package.json` and `package-lock.json`.
-1. `git add package.json package-lock.json`
-1. `git commit -m 'deps: <workspace name>@<new version>'` (run `git diff --staged` in case you forgot name/version at this point)
-1. `git push origin latest` to keep the remote branch up-to-date.
+    - _verify the commit targets `latest` (e.g: `wants to merge 1 commit into latest`)_
+    - _also check for user comments!_
+1. `gh pr diff <pr-num>`
+    - _look for any unexpected changes_
+1. `gh pr checks <pr-num>`
+    - _verify that all the checks passed_
+    - **⚠️ temporary workaround if the checks did not pass due to dirty git status**:
+        - `gh pr checkout <pr-num>`
+        - `node . install <ws-name>`
+        - `git add package.json package-lock.json && git commit -m 'deps: <workspace name>@<new version>'`
+        - `git push -u origin HEAD`
+        - `gh pr checks --watch`
+        - _if everything passes then you can continue and skip steps `10` and `11`_
+1. `gh pr merge -s <pr-num>`
+    - _merge if everything looks OK_
+1. `git pull origin latest`
+    - _update your local repo with merged changes_
+1. `node . publish -w <ws-name>`
+    - _publish that workspace version. you may want to use `--dry-run` to validate first_
+1. `node . install <ws-name>`
+    - _this will update the root `package.json` and `package-lock.json`_
+1. `git add package.json package-lock.json && git commit -m 'deps: <workspace name>@<new version>'`
+    - _run `npm pkg get version -w <ws-name>` in case you forgot version at this point_
+1. `git push origin latest`
+    - _keep the remote branch up-to-date_
 
 <hr>
 
