@@ -31,12 +31,14 @@ Start from your local copy of `npm/cli#latest`.
 Note that `<ws-name>` is the full name of the package, including scope.
 
 - [ ] **1. Pull the latest**
+
     ```sh
     git pull
     ```
 
 - [ ] **2. Check for pending releases**
-    - [ ] List all pending releases
+
+    - [ ] **a.** List all pending releases
 
     ```sh
     gh pr list -l "autorelease: pending"
@@ -168,6 +170,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
 - [ ] **2. Pull in PRs**
 
     - [ ] Make sure the PR is targeting `latest` and not something else.
+
     - [ ] Make a judgment call to either squash or rebase the PR. Prefer using squash unless PR has multiple conventional commits.
 
     - [ ] **Squash**
