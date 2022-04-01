@@ -248,19 +248,19 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
 - [ ] **7. Push to GitHub**
 
-    - [ ] **a**: Create a release branch in the remote repo
+    - [ ] **a**: Create a release branch in the remote repo 
 
     ```sh
     git push origin latest:release/vX.Y.Z
     ```
 
-    - [ ] **b**: Create a PR with the body set to the manually formatted release notes from `CHANGELOG.md`
+    - [ ] **b**: Create a PR with the body set to the manually formatted release notes from `CHANGELOG.md` 
 
     ```sh
     gh pr create -H release/vX.Y.Z -t "Release/vX.Y.Z" -b "$(node ./scripts/changelog.js -r)"
     ```
 
-    - [ ] **c**: Ensure PR CI checks pass
+    - [ ] **c**: Ensure PR CI checks pass 
 
     ```sh
     gh pr checks release/vX.Y.Z --watch
