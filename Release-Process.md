@@ -26,10 +26,14 @@ If you're a new release manager, start by looking at the [release setup notes](h
 
 ### Publishing a workspace
 
-1. Start from the checked out `npm/cli` repository.
-1. `gh pr list -l "autorelease: pending"` to check for open/pending `release-please` PRs.
+Start from your local copy of `npm/cli#latest`
+
+1. `git pull` 
+1. `gh pr list -l "autorelease: pending"`
+    _to check for open/pending `release-please` PRs_
 1. Choose which one to tackle, note the PR number (we'll refer to it as `<pr-num>`) - it's the first item in the line, e.g: `#4500 chore: release...` (minus the `#` prefix)
-1. `gh pr view <pr-num>` and verify the commit targets `latest`, e.g. `wants to merge 1 commit into latest`. also check for user comments!
+1. `gh pr view <pr-num>`
+    - _verify the commit targets `latest` (eg `wants to merge 1 commit into latest`). also check for user comments!_
 1. `gh pr diff <pr-num>` and look for any unexpected changes.
 1. `gh pr merge -s <pr-num>` to merge in case everything looks OK. 
 1. `git pull origin latest` branch to update your local repo
@@ -50,11 +54,11 @@ If you're a new release manager, start by looking at the [release setup notes](h
     ```
 
 - [ ] **2. Pull in PRs**
-    1. Make sure the PR is targeting `latest` and not something else.
-    1. Make a judgment call to either squash or rebase the PR (prefer using squash)
+    - Make sure the PR is targeting `latest` and not something else.
+    - Make a judgment call to either squash or rebase the PR (prefer using squash)
         - Squash: `gh pr merge -s <pr-num>` 
         - Rebase: `gh pr merge -r <pr-num>`
-    1. Run: `git pull` to update your local branch
+    - Run: `git pull` to update your local branch
 
 - [ ] 3. **Update Deps** (optional)
     <details>
@@ -62,12 +66,12 @@ If you're a new release manager, start by looking at the [release setup notes](h
 
     > ⚠️ This is an optional step, the way we are handling the dependencies now is to open then via Pull Requests so ideally any dependencies update that needs to go out in a release should have been merged already at this point. Refer to these steps in case there are important last-minute dependencies updates that needs to go out along with the current release.
 
-    1. Check outdated:
+    - Check outdated:
         - All: `node . outdated`
         - Production: `node . outdated -a --omit=dev`
-    1. Run: `node . install <pkg>@<version>`
-    1. Run: `node ./scripts/bundle-and-gitignore-deps.js`
-    1. Run: `git add -A && git commit -m 'deps: <pkg>@<version>'`
+    - Run: `node . install <pkg>@<version>`
+    - Run: `node ./scripts/bundle-and-gitignore-deps.js`
+    - Run: `git add -A && git commit -m 'deps: <pkg>@<version>'`
     </details>
 
 - [ ] **4. Make sure tests/lint pass**
@@ -76,23 +80,23 @@ If you're a new release manager, start by looking at the [release setup notes](h
     - `node . run lint-all`
 
 - [ ] **5. Generate Changelog**
-    * `git push origin latest`
+    - `git push origin latest`
         - _commits need to be pushed to generate the changelog_
-    * `node ./scripts/changelog.js -w`
+    - `node ./scripts/changelog.js -w`
         - _writes release notes to `CHANGELOG.md`_
-    * Open `CHANGELOG.md` and manually reformat to match style of historical updates
-    * `git add CHANGELOG.md && git commit -m 'chore: changelog for vX.Y.Z'`
+    - Open `CHANGELOG.md` and manually reformat to match style of historical updates
+    - `git add CHANGELOG.md && git commit -m 'chore: changelog for vX.Y.Z'`
 
 - [ ] **6. Update Version**
 	* `node . version X.Y.Z`
         - _this updates and commits the AUTHORS if necessary_
 
 - [ ] **7. Push to GitHub**
-    * `git push origin latest:release/vX.Y.Z`
+    - `git push origin latest:release/vX.Y.Z`
         - _creates a release branch in the remote repo_
-    * `gh pr create -H release/vX.Y.Z -t "Release/vX.Y.Z" -b "$(node ./scripts/changelog.js -r)"`
+    - `gh pr create -H release/vX.Y.Z -t "Release/vX.Y.Z" -b "$(node ./scripts/changelog.js -r)"`
         - _creates a PR with the body set to the manually formatted relase notes from `CHANGELOG.md`_
-    * `gh pr checks release/vX.Y.Z --watch`
+    - `gh pr checks release/vX.Y.Z --watch`
         - _watch the pending checks and ensure PR CI tests pass_
 
 - [ ] **8. Publish Package**
@@ -100,31 +104,31 @@ If you're a new release manager, start by looking at the [release setup notes](h
 
 - [ ] **9. Update Dist Tag**
     - `node . dist-tag add npm@X.Y.Z latest`
-        - if you want to run `npm i -g npm@X.Y.Z` to see how it runs locally before promoting, this is the last chance to do so
+        - _if you want to run `npm i -g npm@X.Y.Z` to see how it runs locally before promoting, this is the last chance to do so_
 
 - [ ] **10. Create a GitHub release**
-    * `gh pr view releases/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z  --title "vX.Y.Z" --notes-file -`
+    - `gh pr view releases/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z  --title "vX.Y.Z" --notes-file -`
 
 - [ ] **11. Merge the release branch into `release-next`** (temporary)
-```sh
-git checkout release-next
-git fetch && git pull
-git merge --ff-only latest
-git push origin release-next
-```
+    ```sh
+    git checkout release-next
+    git fetch && git pull
+    git merge --ff-only latest
+    git push origin release-next
+    ```
 
 - [ ] **12. [Post on Twitter](https://twitter.com/home)**
-```
-New @npmjs release!
-    
-<LINK_TO_CHANGELOG>
-    
-<DETAILS_ABOUT_THE_RELEASE>
+    ```
+    New @npmjs release!
+        
+    <LINK_TO_CHANGELOG>
+        
+    <DETAILS_ABOUT_THE_RELEASE>
 
-latest: X.X.X
-```
+    latest: X.X.X
+    ```
 
 - [ ] **13. Update Node.js**
-    * `gh workflow run create-cli-deps-pr.yml`
+    - `gh workflow run create-cli-deps-pr.yml`
         - This will create trigger the [**Create CLI Deps PR** action](https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml)
 
