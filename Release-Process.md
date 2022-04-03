@@ -171,12 +171,12 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
   - [ ] Search for PRs to merge. Some helpful `gh` searches:
 
-  ```sh
-  gh pr list --draft=false --search "status:pending"
-  gh pr list --draft=false --search "status:success"
-  gh pr list --draft=false --search "review:required"
-  gh pr list --draft=false --search "review:approved"
-  ```
+    ```sh
+    gh pr list --draft=false --search "status:pending"
+    gh pr list --draft=false --search "status:success"
+    gh pr list --draft=false --search "review:required"
+    gh pr list --draft=false --search "review:approved"
+    ```
 
   - [ ] Make sure the PR is targeting `latest` and not something else.
 
