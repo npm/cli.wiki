@@ -270,7 +270,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
   - [ ] Create a PR with the body set to the manually formatted release notes from `CHANGELOG.md`
 
     ```sh
-    gh pr create -H release/vX.Y.Z -t "Release/vX.Y.Z" -b "$(node ./scripts/changelog.js -r)"
+    gh pr create -H release/vX.Y.Z -t "Release/vX.Y.Z" -b "$(node ./scripts/changelog.js -r --type=release)"
     ```
 
   - [ ] Ensure PR CI checks pass
