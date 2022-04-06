@@ -64,8 +64,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
       --repo-url=npm/cli \
       --monorepo-tags \
       --path="workspaces/<ws-dir>" \
-      --package-name="<ws-name>"
-      --component="<ws-name>"
+      --package-name="<ws-name>" \
       --trace
     ```
 
