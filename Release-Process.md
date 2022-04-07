@@ -38,37 +38,9 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
 - [ ] **2. Check for pending releases**
 
-  - [ ] List all pending releases
-
-    ```sh
-    gh pr list -l "autorelease: pending"
-    ```
-
-  > ⚠️ There is a bug with `release-please` where CI is not creating proper releases. For now you can use the `release-please` cli to create these pull requests manually for workspaces that you know have changes:
-
-  - [ ] **This is just for keeping the repo tidy.** Close any `autorelease: pending` PRs that are incorrect and delete the associated branch. You'll see that they have the wrong version number.
-
-  - [ ] Look at all the latest commits for a workspace and see if it needs a release. It should be released if it has any non-`chore:` commits since the last tag.
-
-    ```sh
-    git log --format=%s "$(git describe --tags --abbrev=0 --match="<ws-name>*")"..HEAD workspaces/<ws-dir>
-    ```
-
-  - [ ] Run the `release-please` cli to generate a release PR. This operation needs a GitHub token which you can grab from your local copy of `gh` or [create a PAT with `repo: write` permissions](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token).
-
-    ```sh
-    GH_TOKEN=$(npx js-yaml $HOME/.config/gh/hosts.yml | jq -r '.["github.com"].oauth_token')
-    npx release-please release-pr \
-      --token=$GH_TOKEN \
-      --release-type=node \
-      --repo-url=npm/cli \
-      --monorepo-tags \
-      --path="workspaces/<ws-dir>" \
-      --package-name="<ws-name>" \
-      --trace
-    ```
-
-  - [ ] Repeat for each workspace as necessary. When you're done, return to view all the releases in step `2`.
+  ```sh
+  gh pr list -l "autorelease: pending"
+  ```
 
 - [ ] **3. Review the release PRs**
 
@@ -97,35 +69,12 @@ Note that `<ws-name>` is the full name of the package, including scope.
     gh pr checks <pr-num>
     ```
 
-  > ⚠️ ⏳ Temporary workaround until `release-please` is [workspace aware](https://github.com/npm/template-oss/issues/59) since CI will fail if git status is not clean. This is mostly a reordering of the later steps to commit the `package*.json` before merging the PR.
-
-  - [ ] Checkout, install and commit the `package*.json` files
-
-    ```sh
-    gh pr checkout <pr-num>
-    node . install <ws-name>
-    git add package.json package-lock.json && git commit -m 'deps: <ws-name>@<ws-version>'
-    git push -u origin HEAD
-    ```
-
-  - [ ] Verify that CI passes now. If everything passes then continue on, but **skip the install and commit step in section 4**.
-
-    ```sh
-    gh pr checks --watch
-    ```
-
-  - [ ] Switch back to latest branch
-
-    ```sh
-    git checkout latest
-    ```
-
 - [ ] **4. Merge release PRs**
 
   - [ ] Merge the PR if everything looks OK
 
     ```sh
-    gh pr merge -s <pr-num>
+    gh pr merge -r <pr-num>
     ```
 
   - [ ] Update your local copy with the merged changes
@@ -139,21 +88,6 @@ Note that `<ws-name>` is the full name of the package, including scope.
     ```sh
     node . publish -w <ws-name>
     ```
-
-  > ⚠️ Skip these steps if you already completed them in the last section:
-
-  - [ ] Update root `package.json` and `package-lock.json` and commit them. You can use `npm pkg get version -w <ws-name>` in case you forgot the version.
-
-    ```sh
-    node . install <ws-name>
-    git add package.json package-lock.json && git commit -m 'deps: <ws-name>@<ws-version>'
-    ```
-
-- [ ] **5. Update remote**
-
-  ```sh
-  git push origin latest
-  ```
 
 <hr>
 
