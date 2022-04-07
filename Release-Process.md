@@ -46,10 +46,6 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
   - [ ] Choose which one to tackle, note the PR number. It's the first item in the output of `gh pr list` minus the `#` (e.g: `#4500 chore: ...`).
 
-    ```sh
-    gh pr view <pr-num>
-    ```
-
   - [ ] Verify that the PR is made against `latest`
 
     ```sh
