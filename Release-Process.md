@@ -89,6 +89,14 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
 ### Publishing the `cli`
 
+- [ ] **0. Create `release-manager` issue**
+
+  Follow the rest of the checklist at the created issue.
+
+  ```sh
+  node scripts/release-manager.js
+  ```
+
 - [ ] **1. Checkout the latest branch and reset deps**
 
   ```sh
@@ -172,6 +180,12 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
     ```sh
     node ./scripts/changelog.js -w
+    ```
+
+  - [ ] Update `release-manager` issue with changelog version
+
+    ```sh
+    node scripts/release-manager.js --update --version=X.Y.Z
     ```
 
   - [ ] Open `CHANGELOG.md` and manually reformat to match style of historical updates
