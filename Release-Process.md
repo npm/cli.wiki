@@ -164,7 +164,6 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
   ```sh
   node . run test-all
-  node . run smoke-tests
   node . run lint-all
   ```
 
@@ -180,12 +179,6 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
     ```sh
     node ./scripts/changelog.js -w
-    ```
-
-  - [ ] Update `release-manager` issue with changelog version
-
-    ```sh
-    node scripts/release-manager.js --update --version=X.Y.Z
     ```
 
   - [ ] Open `CHANGELOG.md` and manually reformat to match style of historical updates
