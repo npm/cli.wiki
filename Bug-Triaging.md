@@ -5,9 +5,10 @@
 
 ## Issue Searches
 
-- [`Needs Triage New`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs+Triage%22+sort%3Acreated-desc), [`Needs Triage Old`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs+Triage%22+sort%3Acreated-asc)
-- [`Awaiting More Info`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22question%22+): if these have been open without response, use discretion to 📝 and 🚫
+- [`Needs Triage New`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs+Triage%22+sort%3Acreated-desc), [`Needs Triage Old`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs+Triage%22+sort%3Acreated-asc), [`Needs Triage Popular`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs+Triage%22+sort%3Acomments-desc)
+- [`Awaiting More Info`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%Awaiting+Information%22+): if these have been open for awhile without response, use discretion to 📝 and 🚫
 - [`Unlabeled Issues`](https://github.com/npm/cli/issues?page=3&q=is%3Aissue+is%3Aopen+-label%3A%22Needs+Triage%22+-label%3A%22Priority+0%22+-label%3A%22Priority+1%22+-label%3A%22Priority+2%22+-label%3A%22Question%22++-label%3A%22Documentation%22++-label%3A%22Enhancement%22)
+- [`Most Commented`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+sort%3Acomments-desc), [`Most Reacted`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc)
 
 
 
