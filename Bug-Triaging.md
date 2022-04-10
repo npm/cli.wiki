@@ -1,4 +1,5 @@
 ## Key
+- 🩻: `triage`
 - 🚫: `close`
 - 🏷: `label`
 - ❓: `awaiting more info`
@@ -7,26 +8,34 @@
 
 ## Issue Searches
 
-- [`Needs Triage New`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs+Triage%22+sort%3Acreated-desc), [`Needs Triage Old`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs+Triage%22+sort%3Acreated-asc), [`Needs Triage Popular`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs+Triage%22+sort%3Acomments-desc)
-- [`Awaiting More Info`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%Awaiting+Information%22+): if these have been open for awhile without response, use discretion to 📝 and 🚫
+### 🩻 Triage-able Issues 🩻
+- [`Needs Triage New`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs+Triage%22+sort%3Acreated-desc)
+- [`Needs Triage Old`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs+Triage%22+sort%3Acreated-asc)
+- [`Needs Triage Popular`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs+Triage%22+sort%3Acomments-desc)
+
+### ❓ Awaiting Information ❓
+- [`Awaiting Information`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%Awaiting+Information%22+)
+  - 🩻 If the user has responded: 🏷 `+ Needs Triage`, 🏷 `- Awaiting Information` and return to appropriate step in Triage Checklist
+  - 🚫 If the user has not responded after awhile: 
+
+
 - [`Unlabeled Issues`](https://github.com/npm/cli/issues?page=3&q=is%3Aissue+is%3Aopen+-label%3A%22Needs+Triage%22+-label%3A%22Priority+0%22+-label%3A%22Priority+1%22+-label%3A%22Priority+2%22+-label%3A%22Question%22++-label%3A%22Documentation%22++-label%3A%22Enhancement%22): there *should* be almost none of these but some have fallen through the cracks as we've updated our labelling system
 - [`Most Commented`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+sort%3Acomments-desc), [`Most Reacted`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc)
 
-
-
-
-## ☑️ Initial Triage Steps ☑️ 
+## 🩻 Triage Checklist 🩻
 1. ☑️ Ensure the ticket is a bug, & not a feature question/request/enhancement
   * If so, **continue..**
   * If not, do one of the following
-    * 🏷 `+ Enhancement, - Bug, Needs Triage` for small/medium cli enhancements
+    * 🏷 `+ Enhancement` 🏷 `- Bug, Needs Triage` for small/medium cli enhancements
       * Optionally, 🏷 `+ Agenda` to have it discussed at the next RFC meeting
-    * Link to [`github.community`](https://github.community) for general questions 🚫
-    * Link to [`npm/feedback`](https://github.com/npm/feedback/discussions) for general feedback 🚫
-    * Link or transfer to [`npm/rfcs`](https://github.com/npm/rfcs) for 🚫
+    * 🚫 Link to [`github.community`](https://github.community) for general questions 
+    * 🚫 Link to [`npm/feedback`](https://github.com/npm/feedback/discussions) for general feedback
+    * 🚫 / 🚛 Link or transfer to [`npm/rfcs`](https://github.com/npm/rfcs) for larger structured RFCs
 2. ☑️ Ensure the ticket is using our issue template
   * If so, **continue...**
-  * If not, use discretion/respond for clarity (see templates below) & **🚫 close ticket**
+  * If not, use discretion to either:
+    * 🏷❓`+ Awaiting Information` 🏷 `- Bug, Needs Triage`  and ask for clarity
+    * 🚫 discretion respond for clarity (see templates below) & **🚫 close ticket**
 3. ☑️ Ensure bug is unique (ie. search for existing/similar tickets)
   * If so, **continue...**
   * If not, label `+ Duplicate, - Needs Triage`, link the existing issue (see templates below) & **🚫 close ticket**
