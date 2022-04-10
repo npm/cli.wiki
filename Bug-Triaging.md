@@ -1,22 +1,62 @@
-## Initial Triage Steps
-1. ☑️ Ensure the ticket is a bug, & not a feature request/enhancement
+## Key
+- 🚫: `close`
+- 🏷: `label`
+- 📝: `respond with template`
+
+## Issue Searches
+
+- [`Needs Triage New`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs+Triage%22+sort%3Acreated-desc), [`Needs Triage Old`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs+Triage%22+sort%3Acreated-asc)
+- [`Awaiting More Info`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22question%22+): if these have been open without response, use discretion to 📝 and 🚫
+- [`Unlabeled Issues`](https://github.com/npm/cli/issues?page=3&q=is%3Aissue+is%3Aopen+-label%3A%22Needs+Triage%22+-label%3A%22Priority+0%22+-label%3A%22Priority+1%22+-label%3A%22Priority+2%22+-label%3A%22Question%22++-label%3A%22Documentation%22++-label%3A%22Enhancement%22)
+
+
+
+
+## ☑️ Initial Triage Steps ☑️ 
+1. ☑️ Ensure the ticket is a bug, & not a feature question/request/enhancement
   * If so, **continue..**
-  * If not, send those requests to [`npm/feedback`](https://github.com/npm/feedback) or [`npm/rfcs`](https://github.com/npm/rfcs) & **🚫 close ticket**
+  * If not, do one of the following
+    * 🏷 `+ Enhancement, - Bug, Needs Triage` for cli enhancements
+      * Optionally, 🏷 `+ Agenda` to have it discussed at the next RFC meeting
+    * Link to [`github.community`](https://github.community) for general questions 🚫
+    * Link to [`npm/feedback`](https://github.com/npm/feedback/discussions) for general feedback 🚫
+    * Link to [`npm/rfcs`](https://github.com/npm/rfcs) or for specific cli enhancements requiring more discussion 🚫
 2. ☑️ Ensure the ticket is using our issue template
   * If so, **continue...**
   * If not, use discretion/respond for clarity (see templates below) & **🚫 close ticket**
 3. ☑️ Ensure bug is unique (ie. search for existing/similar tickets)
   * If so, **continue...**
-  * If not, add the label `Duplicate`, link the existing issue (see templates below) & **🚫 close ticket**
-4. ☑️ Ensure bug is reproducible on the latest version of the `npm` CLI
+  * If not, label `+ Duplicate, - Needs Triage`, link the existing issue (see templates below) & **🚫 close ticket**
+4. ☑️ Ensure bug is not reproducible on the `latest` version of the `npm` CLI and **is** reproducible on reported version
   * If so, **continue...**
-  * If not, ask them to upgrade (see templates below) & **🚫 close ticket**
-5. (Optional) ☑️ Write a failing test that reproduces bug & submit a PR
-6. ☑️ Respond w/ a clarifying question(s) (see templates below)
-7. ☑️ Determine & label Priority accordingly (no label is required for low-priority icebox/backlogged bugs)
+  * If not, ask them to upgrade & **🚫 close ticket**
+5. ☑️ Ensure bug is reproducible on reported system/npm/node configuration: 
+  * If so, **continue...**
+  * If not, respond with clarifying questions and label accordingly (see templates below) 
+    * remove `Needs Triage` & `Bug` labels
+    * add `Question` label
+6. (Optional) ☑️ Write a failing test that reproduces bug & submit a PR
+7. ☑️ Determine & label accordingly
+(no label is required for low-priority icebox/backlogged bugs)
 8. **Move to next issue...**
 
-## Response Templates
+## 📝 Response Templates 📝
+
+#### More Info
+
+**Labels:** `+ Question`, `- Bug, Needs Triage`
+
+If you 
+
+```
+
+#### Support
+
+If the issue is a question about how to do something with `npm`, direct them to [github.community](https://github.community).
+
+```
+**Closing:** this looks to be a question about how to do something with `npm`. For support please post your question to [github.community](https://github.community).
+```
 
 #### Duplicate
 
