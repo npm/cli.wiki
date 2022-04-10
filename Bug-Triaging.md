@@ -1,10 +1,12 @@
 ## Key
+
 - 🩻: `triage`
 - 🚫: `close`
 - 🏷: `label`
-- ❓: `awaiting more info`
+- ❓: `ask for info`
 - 📝: `respond with template`
 - 🚛: `transfer`
+- ➡️: `continue`
 
 ## Issue Searches
 
@@ -14,44 +16,51 @@
 - [`Needs Triage Popular`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs+Triage%22+sort%3Acomments-desc)
 
 ### ❓ Awaiting Information ❓
+
 - [`Awaiting Information`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%Awaiting+Information%22+)
   - 🩻 If the user has responded: 🏷 `+ Needs Triage`, 🏷 `- Awaiting Information` and return to appropriate step in [Triage Checklist](#-triage-checklist-)
-  - 🚫 If the user has not responded after awhile: close and respond with [old issue response](#old-issue)
+  - 🚫 If the user has not responded after awhile: close and respond with [📝 old issue](#old-issue)
 
 ### 🧹 Cleanup 🧹
+
 - [`Unlabeled Issues`](https://github.com/npm/cli/issues?page=3&q=is%3Aissue+is%3Aopen+-label%3A%22Needs+Triage%22+-label%3A%22Priority+0%22+-label%3A%22Priority+1%22+-label%3A%22Priority+2%22+-label%3A%22Question%22++-label%3A%22Documentation%22++-label%3A%22Enhancement%22)
   * there *should* be almost none of these but some have fallen through the cracks as we've updated our labelling system. We should make sure these are 🏷 appropriately or closed.
 
 ### Popular Issues
+
 - [`Most Commented`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+sort%3Acomments-desc)
 - [`Most Reacted`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc)
 
 ## 🩻 Triage Checklist 🩻
+
 1. ☑️ Ensure the ticket is a bug, & not a feature question/request/enhancement
-  * If so, **continue..**
+  * ➡️ If so, **continue..**
   * If not, do one of the following
+    * 🚫 Link to [`github.community`](https://github.community) for general questions & **close**
+    * 🚫 Link to [`npm/feedback`](https://github.com/npm/feedback/discussions) for general feedback & **close**
+    * 🚛 Transfer to [`npm/rfcs`](https://github.com/npm/rfcs) for larger structured RFCs
     * 🏷 `+ Enhancement`, 🏷 `- Bug, Needs Triage` for small/medium cli enhancements
-      * Optionally, 🏷 `+ Agenda` to have it discussed at the next RFC meeting
-    * 🚫 Link to [`github.community`](https://github.community) for general questions 
-    * 🚫 Link to [`npm/feedback`](https://github.com/npm/feedback/discussions) for general feedback
-    * 🚫 / 🚛 Link or transfer to [`npm/rfcs`](https://github.com/npm/rfcs) for larger structured RFCs
 2. ☑️ Ensure the ticket is using our issue template
-  * If so, **continue...**
-  * If not, use discretion to either:
-    * ❓🏷 `+ Awaiting Information`, 🏷 `- Bug, Needs Triage`  and ask for clarity
-    * 🚫 discretion respond for clarity (see templates below) & **🚫 close ticket**
+  * ➡️ If so, **continue...**
+  * If not, do one of the following:
+    * ❓🏷 `+ Awaiting Information`, 🏷 `- Needs Triage` and ask for clarifying information
+    * 🚫 Respond with [📝 no issue template](#not-using-the-issue-template) & **close**
 3. ☑️ Ensure bug is unique (ie. search for existing/similar tickets)
-  * If so, **continue...**
-  * If not, label `+ Duplicate, - Needs Triage`, link the existing issue (see templates below) & **🚫 close ticket**
-4. ☑️ Ensure bug is not reproducible on the `latest` version of the `npm` CLI and **is** reproducible on reported version
-  * If so, **continue...**
-  * If not, ask them to upgrade & **🚫 close ticket**
+  * ➡️ If so, **continue...**
+  * 🚫 If not, 🏷 `+ Duplicate`, 🏷 `- Needs Triage`, respond and link with [📝 duplicate](#duplicate) & **close**
+4. ☑️ Ensure bug is not already fixed on `latest` version of the `npm` CLI
+  * ➡️ If so, **continue...**
+  * If not, do one of the following:
+    * 🚫 Respond with link to PR fixing the issue, ask them to upgrade & **close**
+    * ❓🏷 `+ Awaiting Information`, 🏷 `- Needs Triage` and respond with [📝 update npm](#update-npm)
 5. ☑️ Ensure bug is reproducible on reported system/npm/node configuration: 
-  * If so, **continue...**
-  * If not, respond with clarifying questions and label accordingly (see templates below) 
+  * ➡️ If so, **continue...**
+  * If not, do one of the following:
+    * ❓🏷 `+ Awaiting Information`, 🏷 `- Needs Triage` and ask for clarifying information
+    * 🚫 If not, respond with not reproducible & **close**
     * remove `Needs Triage` & `Bug` labels
     * add `Question` label
-6. (Optional) ☑️ Write a failing test that reproduces bug & submit a PR
+6. ☑️ Write a failing test that reproduces bug & submit a PR **(Optional)**
 7. ☑️ Determine & label accordingly
 (no label is required for low-priority icebox/backlogged bugs)
 8. **Move to next issue...**
@@ -60,7 +69,7 @@
 
 #### More Info
 
-**Labels:** `+ Question`, `- Bug, Needs Triage`
+🚫 If not, respond and link to PR fix, ask them to upgrade & **close**
 
 #### Support
 
@@ -76,7 +85,7 @@ If the issue is a question about how to do something with `npm`, direct them to 
 **Closing:** this looks to be similar if not a duplicate of an existing issue, <issue_id>. If you believe your instance is unique, please provide further clarifying details.
 ```
 
-#### Try latest?
+#### Update npm
 
 ```
 <authors_username> can you try replicating this problem on the latest version of `npm`? (ie. `npm i -g npm`)  
@@ -94,17 +103,29 @@ If the issue is a question about how to do something with `npm`, direct them to 
 **Closing:** we do not support/triage third-party libraries or tooling bugs; Please file an issue with the relevant project.
 ```
 
-#### Create an RFC
+#### Not a Bug RFC
 
-Not a bug:
 ```
-<authors_username> Thanks for filing this! Since this is working as intended, can you please open an [RFC issue](https://github.com/npm/rfcs) with some details on how you could/would like to see this changed?
+<authors_username> Thanks for filing this! This is currently working as intended, and would be best suited as an 
+
+I've transferred the issue to that repo for future discussion
+
+<! -- OR -->
+
+Can you create [an RFC](https://github.com/npm/rfcs/issues/new?assignees=&labels=&template=rrfc.md&title=%5BRRFC%5D+%3Ctitle%3E) in that repo?
+can you please open an [RFC issue](https://github.com/npm/rfcs) with some details on how you could/would like to see this changed?
 ```
 
-New idea:
-```
-<author_username> Thanks for taking the time to share your idea! While new ideas are always appreciated I would please ask you to open an [issue or discussion in our RFC repo](https://github.com/npm/rfcs) instead since that's the right place in order to get more attention from the rest of the team and the community.
+#### New Idea RFC
 
+```
+<author_username> Thanks for taking the time to share your idea! New ideas are always appreciated and are better suited for [our RFC repo](https://github.com/npm/rfcs) instead since that's the right place in order to get more attention from the rest of the team and the community.
+
+I've transferred the issue to that repo for future discussion
+
+<! -- OR -->
+
+Can you create [an RFC](https://github.com/npm/rfcs/issues/new?assignees=&labels=&template=rrfc.md&title=%5BRRFC%5D+%3Ctitle%3E) in that repo?
 ```
 
 #### npm ERR! cb() never called!
