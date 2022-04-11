@@ -63,8 +63,10 @@
   * 🚫 If not, 🏷 `+ Registry`, 🏷 `- Needs Triage` and respond with [📝 registry](#registry) & **close**
 7. ☑️ Write a failing test that reproduces bug & submit a PR **(Optional)**
 8. ☑️ Determine & label accordingly including:
+  * 🏷 `- Needs Triage` remove needs triage
   * 🏷 `+ Priority 0/1/2/Backlog` based on priority
   * 🏷 `+ Needs Discussion` if it needs more discussion to be actionable
+  * 🏷 `+ Documentation` if it needs documentation
   * 🏷 `+ config: *` based on connected config item or system
   * 🏷 `+ cmd: *` if it is connected to a specific command
   * 🏷 `+ ws: *` if it is connected to a specific workspace
