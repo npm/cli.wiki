@@ -30,7 +30,7 @@
 - [`Most Commented`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+sort%3Acomments-desc)
 - [`Most Reacted`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc)
 
-## 🩻 Triage Checklist 🩻
+## 🩻 Triage Checklist
 
 1. ☑️ Ensure the ticket is a bug, & not a feature question/request/enhancement
   * ➡️ If so, **continue..**
