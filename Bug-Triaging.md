@@ -23,8 +23,7 @@
 
 ### 🧹 Cleanup
 
-- [`Unlabeled Issues`](https://github.com/npm/cli/issues?page=1&q=is%3Aissue+is%3Aopen+-label%3A%22Needs+Triage%22+-label%3A%22Priority+0%22+-label%3A%22Priority+1%22+-label%3A%22Priority+2%22+-label%3A%22Question%22++-label%3A%22Documentation%22++-label%3A%22Enhancement%22)
-  * there *should* be almost none of these but some have fallen through the cracks as we've updated our labelling system. We should make sure these are 🏷 appropriately or closed.
+- [`Unlabeled Issues`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+-label%3A%22Needs+Triage%22+-label%3A%22Priority+0%22+-label%3A%22Priority+1%22+-label%3A%22Priority+2%22+-label%3A%22Awaiting+Information%22+-label%3ADocumentation+-label%3AEnhancement+-label%3Aperf+-label%3ARegistry+-label%3A%22Priority+Backlog%22+-label%3A%22Cannot+Reproduce%22)
 
 ### 🎉 Popular Issues
 
@@ -57,7 +56,7 @@
   * ➡️ If so, **continue...**
   * If not, do one of the following:
     * ❓🏷 `+ Awaiting Information`, 🏷 `- Needs Triage` and ask for clarifying information
-    * 🚫 If not, respond with not reproducible & **close**
+    * 🚫 / 🏷 If not, respond with not reproducible and either **close** or 🏷 `+ Cannot Reproduce`
 6. ☑️ Ensure bug is solely related to the cli:
   * ➡️ If so, **continue...**
   * 🚫 If not, 🏷 `+ Registry`, 🏷 `- Needs Triage` and respond with [📝 registry](#registry) & **close**
