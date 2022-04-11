@@ -2,7 +2,7 @@
 
 - 🩻: `triage`
 - 🚫: `close`
-- 🏷: `label`
+- 🏷: `+/- label` (add/rm)
 - ❓: `ask for info`
 - 📝: `respond with template`
 - 🚛: `transfer`
@@ -10,23 +10,23 @@
 
 ## Issue Searches
 
-### 🩻 Triage-able Issues 🩻
+### 🩻 Triage-able Issues
 - [`Needs Triage New`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs+Triage%22+sort%3Acreated-desc)
 - [`Needs Triage Old`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs+Triage%22+sort%3Acreated-asc)
 - [`Needs Triage Popular`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs+Triage%22+sort%3Acomments-desc)
 
-### ❓ Awaiting Information ❓
+### ❓ Awaiting Information
 
 - [`Awaiting Information`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+label%3A%Awaiting+Information%22+)
   - 🩻 If the user has responded: 🏷 `+ Needs Triage`, 🏷 `- Awaiting Information` and return to appropriate step in [Triage Checklist](#-triage-checklist-)
   - 🚫 If the user has not responded after awhile: close and respond with [📝 old issue](#old-issue)
 
-### 🧹 Cleanup 🧹
+### 🧹 Cleanup
 
-- [`Unlabeled Issues`](https://github.com/npm/cli/issues?page=3&q=is%3Aissue+is%3Aopen+-label%3A%22Needs+Triage%22+-label%3A%22Priority+0%22+-label%3A%22Priority+1%22+-label%3A%22Priority+2%22+-label%3A%22Question%22++-label%3A%22Documentation%22++-label%3A%22Enhancement%22)
+- [`Unlabeled Issues`](https://github.com/npm/cli/issues?page=1&q=is%3Aissue+is%3Aopen+-label%3A%22Needs+Triage%22+-label%3A%22Priority+0%22+-label%3A%22Priority+1%22+-label%3A%22Priority+2%22+-label%3A%22Question%22++-label%3A%22Documentation%22++-label%3A%22Enhancement%22)
   * there *should* be almost none of these but some have fallen through the cracks as we've updated our labelling system. We should make sure these are 🏷 appropriately or closed.
 
-### Popular Issues
+### 🎉 Popular Issues
 
 - [`Most Commented`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+sort%3Acomments-desc)
 - [`Most Reacted`](https://github.com/npm/cli/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc)
@@ -36,15 +36,15 @@
 1. ☑️ Ensure the ticket is a bug, & not a feature question/request/enhancement
   * ➡️ If so, **continue..**
   * If not, do one of the following
-    * 🚫 Link to [`github.community`](https://github.community) for general questions & **close**
+    * 🚫 Link to [`github.community`](https://github.community) and respond with [📝 support](#support) for general questions & **close**
     * 🚫 Link to [`npm/feedback`](https://github.com/npm/feedback/discussions) for general feedback & **close**
-    * 🚛 Transfer to [`npm/rfcs`](https://github.com/npm/rfcs) for larger structured RFCs
-    * 🏷 `+ Enhancement`, 🏷 `- Bug, Needs Triage` for small/medium cli enhancements
+    * 🚛 Transfer to [`npm/rfcs`](https://github.com/npm/rfcs) for larger RRFCs, or respond with [📝 not a bug](#rfc-not-a-bug) or [📝 new idea](#rfc-new-idea)
+    * 🏷 `+ Enhancement, Priority 2/Backlog`, 🏷 `- Bug, Needs Triage` for small/medium cli enhancements
 2. ☑️ Ensure the ticket is using our issue template
   * ➡️ If so, **continue...**
   * If not, do one of the following:
     * ❓🏷 `+ Awaiting Information`, 🏷 `- Needs Triage` and ask for clarifying information
-    * 🚫 Respond with [📝 no issue template](#not-using-the-issue-template) & **close**
+    * 🚫 Respond with [📝 no issue template](#no-issue-template) & **close**
 3. ☑️ Ensure bug is unique (ie. search for existing/similar tickets)
   * ➡️ If so, **continue...**
   * 🚫 If not, 🏷 `+ Duplicate`, 🏷 `- Needs Triage`, respond and link with [📝 duplicate](#duplicate) & **close**
@@ -58,25 +58,25 @@
   * If not, do one of the following:
     * ❓🏷 `+ Awaiting Information`, 🏷 `- Needs Triage` and ask for clarifying information
     * 🚫 If not, respond with not reproducible & **close**
-    * remove `Needs Triage` & `Bug` labels
-    * add `Question` label
-6. ☑️ Write a failing test that reproduces bug & submit a PR **(Optional)**
-7. ☑️ Determine & label accordingly
-(no label is required for low-priority icebox/backlogged bugs)
-8. **Move to next issue...**
+6. ☑️ Ensure bug is solely related to the cli:
+  * ➡️ If so, **continue...**
+  * 🚫 If not, 🏷 `+ Registry`, 🏷 `- Needs Triage` and respond with [📝 registry](#registry) & **close**
+7. ☑️ Write a failing test that reproduces bug & submit a PR **(Optional)**
+8. ☑️ Determine & label accordingly including:
+  * 🏷 `+ Priority 0/1/2/Backlog` based on priority
+  * 🏷 `+ Needs Discussion` if it needs more discussion to be actionable
+  * 🏷 `+ config: *` based on connected config item or system
+  * 🏷 `+ cmd: *` if it is connected to a specific command
+  * 🏷 `+ ws: *` if it is connected to a specific workspace
+  * 🏷 `+ perf` if it is performance related
+9. ➡️ **Move to next issue...**
 
-## 📝 Response Templates 📝
-
-#### More Info
-
-🚫 If not, respond and link to PR fix, ask them to upgrade & **close**
+## 📝 Response Templates
 
 #### Support
 
-If the issue is a question about how to do something with `npm`, direct them to [github.community](https://github.community).
-
 ```
-**Closing:** this looks to be a question about how to do something with `npm`. For support please post your question to [github.community](https://github.community).
+**Closing:** this looks to be a general support question which is outside the scope of the repo. For support please post your question to [github.community](https://github.community).
 ```
 
 #### Duplicate
@@ -91,32 +91,33 @@ If the issue is a question about how to do something with `npm`, direct them to 
 <authors_username> can you try replicating this problem on the latest version of `npm`? (ie. `npm i -g npm`)  
 ```
 
-#### Not Using the Issue Template
+#### No Issue Template
 
 ```
 **Closing:** please use our [issue template](https://github.com/npm/cli/issues/new/choose) &/or review our [contributing guidelines](https://github.com/npm/cli/blob/latest/CONTRIBUTING.md#reporting-bugs).
 ```
 
-#### Triaging third-party libraries bugs
+#### Old Issue
+
+If during triage we have commented in an old issue and haven't heard back in at least a week.  Note this leaves the door open for them to reopen if it's still an issue.
 
 ```
-**Closing:** we do not support/triage third-party libraries or tooling bugs; Please file an issue with the relevant project.
+**Closing** due to age.  If this is still a problem please feel free to reopen this issue, or create a new issue w/ steps to reproduce.
 ```
 
-#### Not a Bug RFC
+#### RFC: Not a Bug
 
 ```
-<authors_username> Thanks for filing this! This is currently working as intended, and would be best suited as an 
+<authors_username> Thanks for filing this! This is currently working as intended, and would be best suited as [an RRFC](https://github.com/npm/rfcs/issues/new?assignees=&labels=&template=rrfc.md&title=%5BRRFC%5D+%3Ctitle%3E)
 
-I've transferred the issue to that repo for future discussion
+I've transferred the issue to that repo for future discussion.
 
 <! -- OR -->
 
-Can you create [an RFC](https://github.com/npm/rfcs/issues/new?assignees=&labels=&template=rrfc.md&title=%5BRRFC%5D+%3Ctitle%3E) in that repo?
-can you please open an [RFC issue](https://github.com/npm/rfcs) with some details on how you could/would like to see this changed?
+Can you create [an RRFC](https://github.com/npm/rfcs/issues/new?assignees=&labels=&template=rrfc.md&title=%5BRRFC%5D+%3Ctitle%3E) in that rep with some details on how you would like to see this changed?
 ```
 
-#### New Idea RFC
+#### RFC: New Idea
 
 ```
 <author_username> Thanks for taking the time to share your idea! New ideas are always appreciated and are better suited for [our RFC repo](https://github.com/npm/rfcs) instead since that's the right place in order to get more attention from the rest of the team and the community.
@@ -125,7 +126,13 @@ I've transferred the issue to that repo for future discussion
 
 <! -- OR -->
 
-Can you create [an RFC](https://github.com/npm/rfcs/issues/new?assignees=&labels=&template=rrfc.md&title=%5BRRFC%5D+%3Ctitle%3E) in that repo?
+Can you create [an RRFC](https://github.com/npm/rfcs/issues/new?assignees=&labels=&template=rrfc.md&title=%5BRRFC%5D+%3Ctitle%3E) in that repo?
+```
+
+#### Third-party Library Bugs
+
+```
+**Closing:** we do not support/triage third-party libraries or tooling bugs; Please file an issue with the relevant project.
 ```
 
 #### npm ERR! cb() never called!
@@ -156,20 +163,12 @@ We've opened https://github.com/npm/statusboard/issues/395 for us to look deeper
 **Closing:** Typically we don't accept typescript definitions into the repos themselves, as we are not willing to maintain them.  If you want, you can request to become a [Definition owner](https://github.com/DefinitelyTyped/DefinitelyTyped#definition-owners) for the `@types` scoped module for this package.
 ```
 
-#### Old Issue
-
-If during triage we have commented in an old issue and haven't heard back in at least a week.  Note this leaves the door open for them to reopen if it's still an issue
-
-```
-**Closing** due to age.  If this is still a problem please feel free to reopen this issue, or create a new issue w/ steps to reproduce.
-```
-
 #### npm6
 
 ```
 npm `v6` is no longer in active development; We will continue to push security releases to `v6` at our team's discretion as-per our [Support Policy](https://github.com/npm/cli/wiki/Support-Policy).
 
-If your bug is preproducible on `v7`, please re-file this issue using our [new issue template](https://github.com/npm/cli/issues/new?assignees=&labels=Bug%2CNeeds+Triage%2CRelease+7.x&template=bug_7.yml&title=%5BBUG%5D+%3Ctitle%3E).
+If your bug is preproducible on `v8`, please re-file this issue using our [new issue template](https://github.com/npm/cli/issues/new?assignees=&labels=Bug%2CNeeds+Triage%2CRelease+8.x&template=bug_8.yml&title=%5BBUG%5D+%3Ctitle%3E).
 
-If your issue was a feature request, please consider opening a new [RRFC](https://github.com/npm/rfcs/issues) or [RFC](https://github.com/npm/rfcs). If your issue was a question or other idea that was not CLI-specific, consider opening a discussion on our [feedback repo](https://github.com/npm/feedback)
+If your issue was a feature request, please consider opening a new [RRFC](https://github.com/npm/rfcs/issues/new?assignees=&labels=&template=rrfc.md&title=%5BRRFC%5D+%3Ctitle%3E) or [RFC](https://github.com/npm/rfcs). If your issue was a question or other idea that was not CLI-specific, consider opening a discussion on our [feedback repo](https://github.com/npm/feedback/discussions)
 ```
