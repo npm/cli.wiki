@@ -178,7 +178,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
   - [ ] Write release notes to `CHANGELOG.md`
 
     ```sh
-    node ./scripts/changelog.js -w
+    node ./scripts/changelog.js -w --format=short
     ```
 
   - [ ] Open `CHANGELOG.md` and manually reformat to match style of historical updates
