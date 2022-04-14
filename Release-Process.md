@@ -206,7 +206,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
   - [ ] Create a PR with the body set to the manually formatted release notes from `CHANGELOG.md`
 
     ```sh
-    gh pr create -H release/vX.Y.Z -t "Release/vX.Y.Z" -b "$(node ./scripts/changelog.js -r --type=gh)"
+    node ./scripts/changelog.js -r --type=gh | gh pr create -H release/vX.Y.Z -t "Release/vX.Y.Z" -F -
     ```
 
   - [ ] Ensure PR CI checks pass
@@ -240,7 +240,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
   - [ ] Create a GitHub release with the notes set to the body of the PR
 
     ```sh
-    gh pr view release/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z --title "vX.Y.Z" --notes-file -
+    gh pr view release/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z --title "vX.Y.Z" -F -
     ```
 
 - [ ] **11. ⏳ Temporary: Merge the release branch into `release-next`**
