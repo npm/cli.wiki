@@ -91,7 +91,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
 - [ ] **0. Create `release-manager` issue**
 
-  Follow the rest of the checklist in the [created issue](https://github.com/npm/cli/issues?q=is%3Aopen+is%3Aissue+label%3Abug+label%3Arelease-manager).
+  Follow the rest of the checklist in the [created issue](https://github.com/npm/cli/issues?q=is%3Aopen+is%3Aissue+label%3Arelease-manager+).
 
   ```sh
   node scripts/release-manager.js
