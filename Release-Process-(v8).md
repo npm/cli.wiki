@@ -185,7 +185,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
     node ./scripts/changelog.js -w --format=short
     ```
 
-  - [ ] Open `CHANGELOG.md` and manually reformat to match style of historical updates
+  - [ ] Open `CHANGELOG.md` and check it for any unexpected/malformed entries.
 
   - [ ] Commit `CHANGELOG.md` updates
 
