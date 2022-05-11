@@ -259,6 +259,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
   git fetch && git pull
   git merge --ff-only latest
   git push origin release-next
+  git checkout latest
   ```
 
 - [ ] **12. [Post on Twitter](https://twitter.com/home)**
