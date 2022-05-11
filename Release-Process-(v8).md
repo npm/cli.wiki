@@ -158,6 +158,10 @@ Note that `<ws-name>` is the full name of the package, including scope.
     git add -A && git commit -m 'deps: <pkg>@<version>'
     git push origin latest
     ```
+  - [ ] Updating template-oss
+    ```sh
+    node . i @npmcli/template-oss@latest -ws --include-workspace-root --save-exact
+    ````
   </details>
 
 - [ ] **4. Make sure tests/lint pass**
