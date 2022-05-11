@@ -150,14 +150,19 @@ Note that `<ws-name>` is the full name of the package, including scope.
     node . outdated -a --omit=dev
     ```
 
-  - [ ] Install and commit each dep
+  - [ ] Install and commit each dep to a PR
 
     ```sh
+    git checkout -b deps/updates
     node . install <pkg>@<version>
     node ./scripts/bundle-and-gitignore-deps.js
     git add -A && git commit -m 'deps: <pkg>@<version>'
-    git push origin latest
+    git push origin deps/updates
+    gh pr create -f
     ```
+
+  - [ ] Rebase-merge the PR if things look ok
+
   - [ ] Updating template-oss
     ```sh
     node . i @npmcli/template-oss@latest -ws --include-workspace-root --save-exact
