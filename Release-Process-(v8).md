@@ -276,6 +276,12 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
 - [ ] **13. Update Node.js**
 
+    - [ ] Sync our `npm/node` fork with the `nodejs/node` upstream
+
+    ```sh
+    gh repo sync npm/node --source nodejs/node --force
+    ```
+
   - [ ] Trigger the [**Create CLI Deps PR** action](https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml) (use the default input of `latest`)
 
     ```sh
