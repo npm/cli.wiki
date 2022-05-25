@@ -276,7 +276,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
 - [ ] **13. Update Node.js**
 
-    - [ ] Sync our `npm/node` fork with the `nodejs/node` upstream
+  - [ ] Sync our `npm/node` fork with the `nodejs/node` upstream
 
     ```sh
     gh repo sync npm/node --source nodejs/node --force
