@@ -252,17 +252,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
     gh pr view release/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z --title "vX.Y.Z" -F -
     ```
 
-- [ ] **11. ⏳ Temporary: Merge the release branch into `release-next`**
-
-  ```sh
-  git checkout release-next
-  git fetch && git pull
-  git merge --ff-only latest
-  git push origin release-next
-  git checkout latest
-  ```
-
-- [ ] **12. [Post on Twitter](https://twitter.com/home)**
+- [ ] **11. [Post on Twitter](https://twitter.com/home)**
 
   ```text
   New @npmjs release!
@@ -274,7 +264,7 @@ Note that `<ws-name>` is the full name of the package, including scope.
   latest: X.Y.Z
   ```
 
-- [ ] **13. Update Node.js**
+- [ ] **12. Update Node.js**
 
   - [ ] Sync our `npm/node` fork with the `nodejs/node` upstream
 
