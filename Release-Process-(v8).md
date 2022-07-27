@@ -246,11 +246,9 @@ Note that `<ws-name>` is the full name of the package, including scope.
 
 - [ ] **10. Create a GitHub release**
 
-  - [ ] Create a GitHub release with the notes set to the body of the PR
-
-    ```sh
-    gh pr view release/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z --title "vX.Y.Z" -F -
-    ```
+  ```sh
+  gh pr view release/vX.Y.Z --json body --jq .body | gh release create vX.Y.Z --title "vX.Y.Z" -F -
+  ```
 
 - [ ] **11. [Post on Twitter](https://twitter.com/home)**
 
