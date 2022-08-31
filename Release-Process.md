@@ -71,6 +71,8 @@ When creating a new major release, first set the `prerelease: true` flag in the 
 
     Everything is now identical to normal release development. The only difference is that `release-please` will version and tag all releases with a `-pre.<PRE_ID>` suffix.
 
+    The usual [release process](#release-the-CLI-and-workspaces) should be followed, except for the sections marked `NOT FOR PRERELEASE`.
+
     ```sh
     git checkout latest
     git checkout -b me/my-breaking-feature
@@ -191,6 +193,12 @@ Dependency updates should all go through pull requests using the `deps:` convent
 
 ## Release Day Tasks
 
+### Update any last minute deps
+
+See [`Updating Dependencies`](#updating-dependencies) for the process.
+
+### Release the CLI and workspaces
+
 > **Note**
 > A single release pull request is created for the CLI and all dependent workspaces by `release-please`.
 
@@ -245,11 +253,17 @@ The release pull request is created automatically by `release-please` whenever a
 
 1. Publish the CLI
 
+    > **Note**:
+    > This will publish with the dist-tag set to `next-<MAJOR>`
+
     ```sh
     make publish
     ```
 
 1. Set `dist-tag` to published version
+
+    > **Warning:**
+    > NOT FOR PRERELEASE: Do not run this step during prereleases
 
     > **Note:**
     > You can optionally install via the version to see how it runs locally before tagging.
@@ -259,9 +273,6 @@ The release pull request is created automatically by `release-please` whenever a
     ```sh
     npm i -g npm@X.Y.Z
     ```
-
-    > **Warning:**
-    > Prerelease: Do not run this step during prereleases
 
     Set version to `latest` dist tag
 
@@ -292,7 +303,7 @@ The release pull request is created automatically by `release-please` whenever a
 1. Open `nodejs/node` PR to update `npm` to latest
 
     > **Warning:**
-    > Prerelease: Do not run this step during prereleases
+    > NOT FOR PRERELEASE: Do not run this step during prereleases
     
     > **TODO:**
     > If we want to automate this part, we should try to fork the repo and delete it after the PR is merged so we don't need a PAT to sync the fork first.
