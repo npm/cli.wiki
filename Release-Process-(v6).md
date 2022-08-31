@@ -1,28 +1,5 @@
 # v6 Release Process
 
-### Overview
-
-* When possible, it is optimal to have both a `latest` (stable) version of `npm` alongside the `next` version under the [`dist-tag`](https://docs.npmjs.com/cli/dist-tag) of `x.y-next`, where `x` and `y` are the semver-major and -minor components of that release's version
-* When issues are found in a `next-x` release, a new patch release will may be published and retagged as `next-x`, to eventually be promoted to `latest` on the following release date
-* The release cadence is optimized for _consistency_ – new releases happen every two-to-four weeks, on the same day of the week (Tuesday)
-* Out-of-band releases can & do happen to address critical security bugs or patch a broken release
-* There is **only one** officially supported release branch: [`npm@6` (`latest`)](https://github.com/npm/cli) (ie. the latest/stable version of npm)
-
-<hr>
-
-### Roles
-
-Each release has a _release manager_, who is responsible for landing that release's pull requests and dependency upgrades, ensuring that the tests pass for the release branch, writing the release notes, and running through the actual release process (see below). The current release managers are the npm CLI team:
-
-* Isaac Schlueter  / [@isaacs](https://github.com/isaacs)
-* Darcy Clarke / [@darcyclarke](https://github.com/darcyclarke)
-* Claudia Hernández / [@claudiahdz](https://github.com/claudiahdz)
-* Ruy Adorno / [@ruyadorno](https://github.com/ruyadorno)
-
-If you're a new release manager, start by looking at the [release setup notes](https://github.com/npm/cli/wiki/Release-Setup).
-
-<hr>
-
 ### Quick Checklist
 
 - [ ] **1. Pull in PRs**
