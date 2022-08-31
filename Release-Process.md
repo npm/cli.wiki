@@ -83,7 +83,7 @@ When creating a new major release, first set the `prerelease: true` flag in the 
 1. One month later…, remove `prerelease` flag
 
     > **Warning:**
-    > All breaking changes must be already merged be released at this time.
+    > All breaking changes must be merged AND released before this step
 
     ```sh
     # Remove `prerelease` flag from
