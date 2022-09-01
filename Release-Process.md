@@ -60,7 +60,10 @@ When creating a new major release, first set the `prerelease: true` flag in the 
     }
     ```
 
-1. Commit `prerelease: true` as `chore:`
+1. Commit `prerelease: true` as `fix:`
+
+    > **Warning**:
+    > This has to be a `fix:` to trigger `release-please` to run
 
     ```sh
     git checkout -b prerelease
