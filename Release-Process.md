@@ -21,7 +21,11 @@ Each release has a _release manager_, who is responsible for landing that releas
 * Luke Karrys / [@lukekarrys](https://github.com/lukekarrys)
 * Nathan Fritz / [@fritzy](https://github.com/fritzy)
 
-If you're a new release manager, start by looking at the [release setup notes](https://github.com/npm/cli/wiki/Release-Setup).
+### Setting up to do releases
+
+If you're a new release manager, you need [a GPG key to sign releases](https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work) with. We've been using https://keybase.io/ to store/verify our public keys.
+
+In order to sign the release tags, you will need to set this also: `npm config set sign-git-tag true`
 
 <hr>
 
