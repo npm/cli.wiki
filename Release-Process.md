@@ -5,7 +5,8 @@
 * There is **only one officially supported release branch**: [`npm@8` (`"latest"`)](https://github.com/npm/cli) (ie. the latest/stable version of npm)
   * Our team does not support any LTS releases - you can read more about the versions of `npm` we support [here](https://github.com/npm/cli/wiki/Support-Policy).
 
-> **Note:** we're currently [shipping weekly releases](https://www.npmjs.com/package/npm?activeTab=versions) of `npm@latest` every Wednesday (& occasionally even more than once a week).
+> **Note**:
+> We're currently [shipping weekly releases](https://www.npmjs.com/package/npm?activeTab=versions) of `npm@latest` every Wednesday (& occasionally even more than once a week).
 
 <hr>
 
@@ -84,7 +85,7 @@ When creating a new major release, first set the `prerelease: true` flag in the 
 
 1. One month later…, remove `prerelease` flag
 
-    > **Warning:**
+    > **Warning**:
     > All breaking changes must be merged AND released before this step
 
     ```sh
@@ -121,7 +122,7 @@ When creating a new major release, first set the `prerelease: true` flag in the 
 
 1. Merge the pull request using squash or rebase
 
-    > **Note:**
+    > **Note**:
     > Prefer using rebase if the PR has multiple conventional commits.
 
     Squash
@@ -138,7 +139,7 @@ When creating a new major release, first set the `prerelease: true` flag in the 
 
 ### Updating Dependencies
 
-> **Note:**
+> **Note**:
 > Workspace dependencies do not need to be updated, since the automated release process will sync all workspace versions as part of the release pull request.
 
 Dependency updates should all go through pull requests using the `deps:` conventional commit prefix. This section shows how to check for any outdated deps and make pull requests for them.
@@ -171,7 +172,7 @@ Dependency updates should all go through pull requests using the `deps:` convent
 
 ### Updating `@npmcli/template-oss`
 
-> **Note:**
+> **Note**:
 > `@npmcli/template-oss` is a dependency of all workspaces and must be installed with `--save-exact`
 
 1. Update `@npmcli/template-oss` in all workspaces and root
@@ -199,7 +200,7 @@ See [`Updating Dependencies`](#updating-dependencies) for the process.
 
 ### Release the CLI and workspaces
 
-> **Note**
+> **Note**:
 > A single release pull request is created for the CLI and all dependent workspaces by `release-please`.
 
 The release pull request is created automatically by `release-please` whenever a commit is pushed to the default branch. This PR should be left open until Release Day, when it should be checked to make sure all workflows are passing. You should checkout the branch locally and publish from there. Once everything is published the PR can be merged into `latest`.
@@ -226,8 +227,8 @@ The release pull request is created automatically by `release-please` whenever a
 
 1. Check CI status
 
-    > **TODO:**
-    > The release check runs are not associated with the pull request yet. For now you have to find the latest `release-please.yml` run and view it.
+    > **Note**:
+    > TODO: The release check runs are not associated with the pull request yet. For now you have to find the latest `release-please.yml` run and view it.
 
     ```sh
     # gh pr checks
@@ -236,8 +237,8 @@ The release pull request is created automatically by `release-please` whenever a
 
 1. Publish workspaces
 
-    > **TODO:**
-    > Find a more idiomatic way to publish only changed workspaces. See [npm/rfcs#466](https://github.com/npm/rfcs/issues/466).
+    > **Note**:
+    > TODO: Find a more idiomatic way to publish only changed workspaces. See [npm/rfcs#466](https://github.com/npm/rfcs/issues/466).
 
     Get a list of all updated workspaces from the PR:
 
@@ -262,10 +263,10 @@ The release pull request is created automatically by `release-please` whenever a
 
 1. Set `dist-tag` to published version
 
-    > **Warning:**
+    > **Warning**:
     > NOT FOR PRERELEASE: Do not run this step during prereleases
 
-    > **Note:**
+    > **Note**:
     > You can optionally install via the version to see how it runs locally before tagging.
 
     Optionally install via version
@@ -302,11 +303,11 @@ The release pull request is created automatically by `release-please` whenever a
 
 1. Open `nodejs/node` PR to update `npm` to latest
 
-    > **Warning:**
+    > **Warning**:
     > NOT FOR PRERELEASE: Do not run this step during prereleases
     
-    > **TODO:**
-    > If we want to automate this part, we should try to fork the repo and delete it after the PR is merged so we don't need a PAT to sync the fork first.
+    > **Note**:
+    > TODO: If we want to automate this part, we should try to fork the repo and delete it after the PR is merged so we don't need a PAT to sync the fork first.
 
     Sync our `npm/node` fork with the `nodejs/node` upstream
 
