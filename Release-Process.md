@@ -44,7 +44,7 @@ When creating a new major release, first set the `prerelease: true` flag in the 
     git checkout latest
     ```
 
-1. Set `prerelease: true` for root package in `release-please-config.json`
+1. Set `prerelease: true` for all packages in `release-please-config.json`
 
     ```js
     // ./release-please-config.json
@@ -86,7 +86,7 @@ When creating a new major release, first set the `prerelease: true` flag in the 
     gh pr create -f
     ```
 
-1. One month later…, remove `prerelease` flag
+1. One month later…, remove `prerelease` flag and commit
 
     > **Warning**:
     > All breaking changes must be merged AND released before this step
@@ -95,6 +95,9 @@ When creating a new major release, first set the `prerelease: true` flag in the 
     # Remove `prerelease` flag from
     git checkout -b its-go-time
     git commit -am "chore: remove prerelease flag"
+    # `release-please` uses the convention of an empty commit
+    # to force all packages to be released
+    git commit -m "feat: trigger release process" --allow-empty
     gh pr create -f
     ```
 
