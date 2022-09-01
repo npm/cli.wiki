@@ -249,7 +249,7 @@ The release pull request is created automatically by `release-please` whenever a
     Get a list of all updated workspaces from the PR:
 
     ```sh
-    gh pr view --json body --jq .body | grep -E "<details><summary>[:alnum:]" | sed -e 's/<details><summary>//g' | cut -d: -f1 | tr '\n' ' 'sed 's/~/~\n/g'
+    gh pr view --json body --jq .body | grep -E "<details><summary>[:alnum:]" | sed -e 's/<details><summary>//g' | cut -d: -f1 | tr '\n' '
     ```
 
     Publish each package
