@@ -217,6 +217,7 @@ The release pull request is created automatically by `release-please` whenever a
 
     ```sh
     git checkout release-please--branches--latest
+    git reset origin/release-please--branches--latest --hard
     node . run resetdeps
     node scripts/git-dirty.js
     ```
