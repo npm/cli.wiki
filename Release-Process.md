@@ -257,11 +257,17 @@ The release pull request is created automatically by `release-please` whenever a
     gh pr view --json body --jq .body | grep -E "<details><summary>[:alnum:]" | sed -e 's/<details><summary>//g' | cut -d: -f1 | tr '\n' '
     ```
 
-    Publish each package
+    Publish each workspace
 
     ```sh
-    node . publish -w <ws-pkg1> -w <ws-pkg2>
+    node . publish -w <ws-pkg-n>
     ```
+
+   **NOTE!** If we are currently publishing prerelease don't forget to publish with the `prerelease` tag
+
+   ```sh
+   node . publish -w <ws-pkg-n> --tag prerelease
+   ```
 
 1. Publish the CLI
 
