@@ -238,12 +238,8 @@ The release pull request is created automatically by `release-please` whenever a
 
 1. Check CI status
 
-    > **Note**:
-    > TODO: The release check runs are not associated with the pull request yet. For now you have to find the latest `release-please.yml` run and view it.
-
     ```sh
-    # gh pr checks
-    gh run view $(gh run list -w "release-please.yml" -L 1 --json databaseId -q ".[0].databaseId")
+    gh pr checks --watch
     ```
 
 1. Publish workspaces
