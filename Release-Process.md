@@ -281,7 +281,7 @@ The release pull request is created automatically by `release-please` whenever a
 
     ```sh
     gh pr merge --rebase
-    git checkout <HEAD-BRANCH>
+    git checkout <BASE-BRANCH>
     git pull
     ```
 
