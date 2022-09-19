@@ -37,7 +37,7 @@ The configuration for `release-please` is located in a root repo config file [`r
 
 ### Major Releases and Prereleases
 
-When creating a new major release, first set the `prerelease: true` flag in the `release-please` config, and then use conventional commits to indicate a breaking change and cut a branch for the latest version of the previous major.
+When creating a new major release, first set the `prerelease: true` flag in the `release-please` config, and then continue to use conventional commits to indicate changes and cut a branch for the latest version of the previous major.
 
 1. Cut a `v<CURRENT_MAJOR>` branch
 
@@ -64,10 +64,7 @@ When creating a new major release, first set the `prerelease: true` flag in the 
     }
     ```
 
-1. Commit `prerelease: true` as `fix:`
-
-    > **Warning**:
-    > This has to be a `fix:` to trigger `release-please` to run
+1. Commit `prerelease: true` as `chore:`
 
     ```sh
     git checkout -b prerelease
@@ -150,7 +147,7 @@ When creating a new major release, first set the `prerelease: true` flag in the 
 ### Updating Dependencies
 
 > **Note**:
-> Workspace dependencies do not need to be updated, since the automated release process will sync all workspace versions as part of the release pull request.
+> Workspace do not need to be updated, since the automated release process will sync all workspace versions as part of the release pull request.
 
 Dependency updates should all go through pull requests using the `deps:` conventional commit prefix. This section shows how to check for any outdated deps and make pull requests for them.
 
@@ -220,8 +217,8 @@ The release pull request is created automatically by `release-please` whenever a
     Ensure git status is not dirty on this branch after resetting deps. If it is, then something is probably wrong with the automated release process.
 
     ```sh
-    git checkout release-please--branches--latest
-    git reset origin/release-please--branches--latest --hard
+    git checkout <RELEASE-BRANCH>
+    git reset <RELEASE-BRANCH> --hard
     node . run resetdeps
     node scripts/git-dirty.js
     ```
@@ -245,25 +242,11 @@ The release pull request is created automatically by `release-please` whenever a
 1. Publish workspaces
 
     > **Note**:
-    > TODO: Find a more idiomatic way to publish only changed workspaces. See [npm/rfcs#466](https://github.com/npm/rfcs/issues/466).
-
-    Get a list of all updated workspaces from the PR:
+    > If we are currently publishing prereleases, make sure to publish with the `prerelease` tag.
 
     ```sh
-    $ gh pr view --json body --jq .body | grep -E "<details><summary>[:alnum:]" | sed -e 's/<details><summary>//g' | cut -d\: -f1 | tr '\n' ' '
+    node . publish -w <WS-PKG-N>
     ```
-
-    Publish each workspace
-
-    ```sh
-    node . publish -w <ws-pkg-n>
-    ```
-
-   **NOTE!** If we are currently publishing prerelease don't forget to publish with the `prerelease` tag
-
-   ```sh
-   node . publish -w <ws-pkg-n> --tag prerelease
-   ```
 
 1. Publish the CLI
 
@@ -277,58 +260,61 @@ The release pull request is created automatically by `release-please` whenever a
 1. Set `dist-tag` to published version
 
     > **Warning**:
-    > NOT FOR PRERELEASE: Do not run this step during prereleases
+    > NOT FOR PRERELEASE: Do not run this step for prereleases
 
     > **Note**:
     > You can optionally install via the version to see how it runs locally before tagging.
 
-    Optionally install via version
+    Optionally install via version:
 
     ```sh
-    npm i -g npm@X.Y.Z
+    npm i -g npm@<X.Y.Z>
     ```
 
-    Set version to `latest` dist tag
+    Set version to `latest` dist tag:
 
     ```sh
-    node . dist-tag add npm@X.Y.Z latest
+    node . dist-tag add npm@<X.Y.Z> latest
     ```
 
 1. Merge release PR
 
     ```sh
     gh pr merge --rebase
-    git checkout latest
+    git checkout <HEAD-BRANCH>
     git pull
+    ```
+
+1. Check For Release Tags
+
+    Release Please will run on the just pushed release commit and create GitHub releases and tags for each package.
+
+    ```
+    gh run watch $(gh run list -w release -L 1 --json databaseId -q ".[0].databaseId")
     ```
 
 1. [Post on Twitter](https://twitter.com/home)
 
     ```text
-    New @npmjs release!
+    New @npmjs release: <X.Y.Z>!
 
-    <link-to-github-release>
+    <GITHUB-RELEASE-LINK>
 
-    <details-about-release>
-
-    latest: X.Y.Z
+    Release details...
     ```
 
 1. Open `nodejs/node` PR to update `npm` to latest
 
     > **Warning**:
-    > NOT FOR PRERELEASE: Do not run this step during prereleases
-    
-    > **Note**:
-    > TODO: If we want to automate this part, we should try to fork the repo and delete it after the PR is merged so we don't need a PAT to sync the fork first.
+    > NOT FOR PRERELEASE: Do not run this step for prereleases
 
-    Sync our `npm/node` fork with the `nodejs/node` upstream
+    Sync our `npm/node` fork with the `nodejs/node` upstream:
 
     ```sh
     gh repo sync npm/node --source nodejs/node --force
     ```
 
-    Trigger the [**Create CLI Deps PR** action](https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml) (use the default input of `latest`)
+    Trigger the [**Create CLI Deps PR** action](https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml):
 
     ```sh
     gh workflow run create-cli-deps-pr.yml
