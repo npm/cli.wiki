@@ -217,8 +217,7 @@ The release pull request is created automatically by `release-please` whenever a
     Ensure git status is not dirty on this branch after resetting deps. If it is, then something is probably wrong with the automated release process.
 
     ```sh
-    git checkout <RELEASE-BRANCH>
-    git reset <RELEASE-BRANCH> --hard
+    gh pr checkout <PR-NUMBER>
     node . run resetdeps
     node scripts/git-dirty.js
     ```
@@ -290,7 +289,7 @@ The release pull request is created automatically by `release-please` whenever a
     Release Please will run on the just pushed release commit and create GitHub releases and tags for each package.
 
     ```
-    gh run watch $(gh run list -w release -L 1 --json databaseId -q ".[0].databaseId")
+    gh run watch `gh run list -w release -L 1 --json databaseId -q ".[0].databaseId"`
     ```
 
 1. [Post on Twitter](https://twitter.com/home)
