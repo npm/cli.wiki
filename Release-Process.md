@@ -281,7 +281,8 @@ The release pull request is created automatically by `release-please` whenever a
     ```sh
     gh pr merge --rebase
     git checkout <BASE-BRANCH>
-    git pull
+    git reset --hard origin/<BASE-BRANCH>
+    node . run resetdepts
     ```
 
 1. Check For Release Tags
