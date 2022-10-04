@@ -15,7 +15,6 @@
 Each release has a _release manager_, who is responsible for landing that release's pull requests and dependency upgrades, ensuring that the tests pass for the release branch, writing the release notes, and running through the actual release process (see below). The current release managers are the npm CLI team:
 
 * Darcy Clarke / [@darcyclarke](https://github.com/darcyclarke)
-* Ruy Adorno / [@ruyadorno](https://github.com/ruyadorno)
 * "nlf" / [@nlf](https://github.com/nlf)
 * "gar" / [@wraithgar](https://github.com/wraithgar)
 * Luke Karrys / [@lukekarrys](https://github.com/lukekarrys)
