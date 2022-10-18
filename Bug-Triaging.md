@@ -112,9 +112,11 @@ If during triage we have commented in an old issue and haven't heard back in at 
 <authors_username> Thanks for filing this! This is currently working as intended, and would be best suited as [an RRFC](https://github.com/npm/rfcs/issues/new?assignees=&labels=&template=rrfc.md&title=%5BRRFC%5D+%3Ctitle%3E)
 
 I've transferred the issue to that repo for future discussion.
+```
 
-<! -- OR -->
+OR
 
+```
 Can you create [an RRFC](https://github.com/npm/rfcs/issues/new?assignees=&labels=&template=rrfc.md&title=%5BRRFC%5D+%3Ctitle%3E) in that rep with some details on how you would like to see this changed?
 ```
 
@@ -124,9 +126,11 @@ Can you create [an RRFC](https://github.com/npm/rfcs/issues/new?assignees=&label
 <author_username> Thanks for taking the time to share your idea! New ideas are always appreciated and are better suited for [our RFC repo](https://github.com/npm/rfcs) instead since that's the right place in order to get more attention from the rest of the team and the community.
 
 I've transferred the issue to that repo for future discussion
+```
 
-<! -- OR -->
+OR
 
+```
 Can you create [an RRFC](https://github.com/npm/rfcs/issues/new?assignees=&labels=&template=rrfc.md&title=%5BRRFC%5D+%3Ctitle%3E) in that repo?
 ```
 
