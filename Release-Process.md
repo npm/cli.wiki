@@ -105,6 +105,12 @@ When creating a new major release, first set the `prerelease: true` flag in the 
 
     This will trigger a new release without a `-pre.<PRE_ID>` suffix that can be merged and published normally.
 
+1. Combine all prerelease changelogs into the final GitHub Release notes
+
+    `release-please` only generates changelogs based on the diff from the previous prerelease. So when coming out of prerelease mode, we combine all the prerelease changelogs and manually update the notes of the GitHub Release after it has been created.
+
+    The GitHub Release notes are the source of truth for the Node.js pull request as well.
+
 <hr>
 
 ## Weekly Tasks
