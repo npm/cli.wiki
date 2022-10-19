@@ -63,11 +63,11 @@ When creating a new major release, first set the `prerelease: true` flag in the 
     }
     ```
 
-1. Commit `prerelease: true` as `chore:`
+1. Commit `prerelease: true` as `feat:`
 
     ```sh
     git checkout -b prerelease
-    git commit -am "chore: set prerelease flag"
+    git commit -am "feat: set prerelease flag"
     gh pr create -f
     ```
 
@@ -92,13 +92,15 @@ When creating a new major release, first set the `prerelease: true` flag in the 
     > All breaking changes must be merged AND released before this step
 
     ```sh
-    # Remove `prerelease` flag from
-    git checkout -b its-go-time
-    git commit -am "chore: remove prerelease flag"
+    git checkout latest
+    # Remove `prerelease` flags from manifest
+    git commit -am "feat: remove prerelease flags"
     # `release-please` uses the convention of an empty commit
     # to force all packages to be released
     git commit -m "feat: trigger release process" --allow-empty
-    gh pr create -f
+    # this cannot be made into a PR because rebasing on GitHub
+    # will remove the empty commit
+    git push origin latest
     ```
 
     This will trigger a new release without a `-pre.<PRE_ID>` suffix that can be merged and published normally.
