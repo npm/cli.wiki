@@ -302,6 +302,15 @@ The release pull request is created automatically by `release-please` whenever a
     Release details...
     ```
 
+1. Trigger `docs.npmjs.com` update
+
+    > **Warning**:
+    > The [`releases.json`](https://github.com/npm/documentation/blob/main/cli/releases.json) will need to be updated when a new major release is tagged `latest`.
+
+    ```sh
+    gh workflow run update-cli.yml --repo npm/documentation
+    ```
+
 1. Open `nodejs/node` PR to update `npm` to latest
 
     > **Warning**:
