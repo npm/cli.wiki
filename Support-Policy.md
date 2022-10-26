@@ -14,7 +14,7 @@ If you believe you've found a security issue with the `npm` CLI, we kindly ask t
 
 ### Registry Service & Reliability
 
-Older versions of the `npm` CLI should also continue to work with the **npm Public Registry** (ie. `registry.npmjs.org`) but may not support all of its latest features & reliability of those APIs/services may change or degrade over time.
+Older versions of the `npm` CLI should continue to work with the **npm Public Registry** (ie. `registry.npmjs.org`) but may not support all of its latest features & reliability of those APIs/services may change or degrade over time. Using the `latest` version of `npm` is advised.
 
 ### Other Questions, Comments or Concerns
 
