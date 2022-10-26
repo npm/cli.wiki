@@ -4,7 +4,7 @@ The `npm` CLI project **does not** have designated LTS releases. The project onl
 
 ### Security Issues & Backports
 
-In the event of a security issue, the project will try to backport - when possible - security patches to versions of `npm` currently shipping with "[maintained](https://github.com/nodejs/Release#release-phases)" [Node.js versions](https://github.com/nodejs/LTS#lts-schedule1). There are no guarantees that legacy versions of `npm` will receive updates. Always using the `latest` version of `npm` is advised.
+In the event of a security issue, the project will try to backport - when possible - security patches to versions of `npm` currently shipping with "[maintained](https://github.com/nodejs/Release#release-phases)" [Node.js versions](https://github.com/nodejs/LTS#lts-schedule1). There are no guarantees that legacy versions of `npm` will receive updates. Using the `latest` version of `npm` is advised.
 
 ### Reporting Security Issues to our Bug Bounty Program
 
