@@ -12,7 +12,7 @@ There are entire `npx` tools that do this.
 npm query '.prod:attr(engines, [node]):not(:semver(^14.17.0 || ^16.13.0 || >=18, :attr(engines, [node]), rsubset))'
 ```
 
-Author: @lukekarrys
+Author: [@lukekarrys](https://github.com/lukekarrys)
 
 ### Some Other Query
 
