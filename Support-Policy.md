@@ -1,6 +1,6 @@
 ### Long Term Support (LTS)
 
-The `npm` CLI project **does not** have designated LTS releases. The project only makes regular releases to the **most recent major release-line**. If you want to learn more, please read our [`LICENSE`](https://github.com/npm/cli/blob/latest/LICENSE).
+The `npm` CLI project **does not** have designated LTS releases. The project only makes regular releases to the **most recent major release-line**. If you want to learn more, please read our [`LICENSE`](https://github.com/npm/cli/blob/latest/LICENSE). Using the `latest` version of `npm` is advised.
 
 ### Security Issues & Backports
 
