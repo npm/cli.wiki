@@ -7,6 +7,7 @@ This is an informal space for documenting "useful" queries that we've come acros
 
 Finds production dependencies that do not meet an engine spec.
 There are entire `npx` tools that do this.
+(`rsubset` coming soon)
 
 ```
 npm query '.prod:attr(engines, [node]):not(:semver(^14.17.0 || ^16.13.0 || >=18, :attr(engines, [node]), rsubset))'
