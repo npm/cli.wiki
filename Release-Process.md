@@ -38,14 +38,16 @@ The configuration for `release-please` is located in a root repo config file [`r
 
 When creating a new major release, first set the `prerelease: true` flag in the `release-please` config, and then continue to use conventional commits to indicate changes and cut a branch for the latest version of the previous major.
 
-1. Cut a `v<CURRENT_MAJOR>` branch
+1. Cut a `release/v<CURRENT_MAJOR>` branch
 
     ```sh
     git checkout latest
-    git checkout -b v<CURRENT_MAJOR>
-    git push -u origin v<CURRENT_MAJOR>
+    git checkout -b release/v<CURRENT_MAJOR>
+    git push -u origin release/v<CURRENT_MAJOR>
     git checkout latest
     ```
+
+1. Update [`releases.json`](https://github.com/npm/documentation/blob/main/cli/releases.json) in `npm/documentation` with the new branches
 
 1. Set `prerelease: true` for all packages in `release-please-config.json`
 
@@ -111,6 +113,17 @@ When creating a new major release, first set the `prerelease: true` flag in the 
 
     The GitHub Release notes are the source of truth for the Node.js pull request as well.
 
+### Setting a New Major Version as Latest
+
+The following steps need to be followed when a new major version is tagged `latest` for the first time. This will not always occur at the same time as a major version coming out of prerelease mode.
+
+1. Update [`releases.json`](https://github.com/npm/documentation/blob/main/cli/releases.json) in `npm/documentation` so the `branch` and `spec` of the new and previous major releases point to the correct place.
+
+1. TODO: There may be more of these?
+
+    > **Warning**:
+    > There are probably more steps here!
+    
 <hr>
 
 ## Weekly Tasks
@@ -229,38 +242,22 @@ The release pull request is created automatically by `release-please` whenever a
     node scripts/git-dirty.js
     ```
 
-1. Run tests locally
-
-    These have also been running in CI continuously each time the release PR was updated, but it is nice to confirm they pass locally since that is where we will be publishing from.
-
-    ```sh
-    node . run lint-all
-    node . run test-all
-    node scripts/git-dirty.js
-    ```
-
 1. Check CI status
 
     ```sh
     gh pr checks --watch
     ```
 
-1. Publish workspaces
-
-    > **Note**:
-    > If we are currently publishing prereleases, make sure to publish with the `prerelease` tag.
-
-    ```sh
-    node . publish -w <WS-PKG-N>
-    ```
-
 1. Publish the CLI
 
+    > **Warning**:
+    > This will publish all updated workspaces, and will publish the CLI with the dist-tag set to `next-<MAJOR>`.
+
     > **Note**:
-    > This will publish with the dist-tag set to `next-<MAJOR>`
+    > The `--test` argument can optionally be omitted to run the publish process without running any tests locally.
 
     ```sh
-    make publish
+    node scripts/publish.js --test
     ```
 
 1. Set `dist-tag` to published version
@@ -311,9 +308,6 @@ The release pull request is created automatically by `release-please` whenever a
     ```
 
 1. Trigger `docs.npmjs.com` update
-
-    > **Warning**:
-    > The [`releases.json`](https://github.com/npm/documentation/blob/main/cli/releases.json) will need to be updated when a new major release is tagged `latest`.
 
     ```sh
     gh workflow run update-cli.yml --repo npm/documentation
