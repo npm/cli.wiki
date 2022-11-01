@@ -2,7 +2,7 @@
 
 * The release cadence is optimized for _consistency_ – new releases happen weekly, on the same day of the week (Wednesday)
 * Out-of-band releases can & do happen to address critical security bugs or patch a broken release & we sometimes elect to skip weeks where there is competing priorities or vacation/OOO
-* There is **only one officially supported release branch**: [`npm@8` (`"latest"`)](https://github.com/npm/cli) (ie. the latest/stable version of npm)
+* There is **only one officially supported release branch**: [`npm@latest`)](https://github.com/npm/cli) (ie. the latest/stable version of npm)
   * Our team does not support any LTS releases - you can read more about the versions of `npm` we support [here](https://github.com/npm/cli/wiki/Support-Policy).
 
 > **Note**:
@@ -260,21 +260,19 @@ The release pull request is created automatically by `release-please` whenever a
     node scripts/publish.js --test
     ```
 
-1. Set `dist-tag` to published version
-
-    > **Warning**:
-    > NOT FOR PRERELEASE: Do not run this step for prereleases
-
-    > **Note**:
-    > You can optionally install via the version to see how it runs locally before tagging.
-
-    Optionally install via version:
+1. Optionally install and test `npm@<X.Y.Z>` locally
 
     ```sh
     npm i -g npm@<X.Y.Z>
+    npm --version
+    npm whoami
+    # etc
     ```
 
-    Set version to `latest` dist tag:
+1. Set `latest` `dist-tag` to newly published version
+
+    > **Warning**:
+    > NOT FOR PRERELEASE: Do not run this step for prereleases or if `<MAJOR>` is not being set to `latest`.
 
     ```sh
     node . dist-tag add npm@<X.Y.Z> latest
@@ -316,16 +314,10 @@ The release pull request is created automatically by `release-please` whenever a
 1. Open `nodejs/node` PR to update `npm` to latest
 
     > **Warning**:
-    > NOT FOR PRERELEASE: Do not run this step for prereleases
+    > NOT FOR PRERELEASE: Do not run this step for prereleases or if `<MAJOR>` is not being set to `latest`.
 
-    Sync our `npm/node` fork with the `nodejs/node` upstream:
-
-    ```sh
-    gh repo sync npm/node --source nodejs/node --force
-    ```
-
-    Trigger the [**Create CLI Deps PR** action](https://github.com/npm/cli/actions/workflows/create-cli-deps-pr.yml):
+    Trigger the [**Create Node PR** action](https://github.com/npm/cli/actions/workflows/create-node-pr.yml):
 
     ```sh
-    gh workflow run create-cli-deps-pr.yml
+    gh workflow run create-node-pr.yml
     ```
