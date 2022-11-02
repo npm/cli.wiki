@@ -266,6 +266,7 @@ The release pull request is created automatically by `release-please` whenever a
     npm i -g npm@<X.Y.Z>
     npm --version
     npm whoami
+    npm help install
     # etc
     ```
 
@@ -283,6 +284,7 @@ The release pull request is created automatically by `release-please` whenever a
     ```sh
     gh pr merge --rebase
     git checkout <BASE-BRANCH>
+    git fetch
     git reset --hard origin/<BASE-BRANCH>
     node . run resetdeps
     ```
