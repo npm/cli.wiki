@@ -119,10 +119,9 @@ The following steps need to be followed when a new major version is tagged `late
 
 1. Update [`releases.json`](https://github.com/npm/documentation/blob/main/cli/releases.json) in `npm/documentation` so the `branch` and `spec` of the new and previous major releases point to the correct place.
 
-1. Set the `dist-tag` of both the new and previous major versions
+1. Set the `latest` `dist-tag` of the new major version:
 
     ```sh
-    node . dist-tag add npm@<CURRENT-MAJOR.Y.Z> latest-<CURRENT-MAJOR>
     node . dist-tag add npm@<NEW-MAJOR.Y.Z> latest
     ```
 
