@@ -321,6 +321,9 @@ The release pull request is created automatically by `release-please` whenever a
 
 1. Open `nodejs/node` PR to update `npm` to latest
 
+    > **Warning**:
+    > You must wait for CI to create the release tags before running this step.
+
     Trigger the [**Create Node PR** action](https://github.com/npm/cli/actions/workflows/create-node-pr.yml). This will open a PR on `nodejs/node` to the `main` branch.
 
     > **Note**:
