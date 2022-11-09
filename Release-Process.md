@@ -321,11 +321,22 @@ The release pull request is created automatically by `release-please` whenever a
 
 1. Open `nodejs/node` PR to update `npm` to latest
 
-    > **Warning**:
-    > NOT FOR PRERELEASE: Do not run this step for prereleases or if `<MAJOR>` is not being set to `latest`.
+    Trigger the [**Create Node PR** action](https://github.com/npm/cli/actions/workflows/create-node-pr.yml).
 
-    Trigger the [**Create Node PR** action](https://github.com/npm/cli/actions/workflows/create-node-pr.yml):
+    This will open a PR on `nodejs/node` to the `main` branch.
+
+    > **Note**:
+    > The resulting PR *may* need to be labelled if it is not intended to land on old Node versions.
 
     ```sh
-    gh workflow run create-node-pr.yml
+    gh workflow run create-node-pr.yml -f spec=next-<MAJOR>
+    ```
+
+    If the PR should be opened on a different branch (such as when doing backports) then run it with `-f branch=<BRANCH_NAME>`.
+
+    There is also a shortcut to target a specific Node version by specifying a major version number with `-f branch=18` (or similar).
+
+    ```sh
+    # This will create a PR on nodejs/node to the `v18.x-staging` branch
+    gh workflow run create-node-pr.yml -f spec=next-<MAJOR> -f branch=18
     ```
