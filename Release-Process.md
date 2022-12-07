@@ -2,7 +2,7 @@
 
 * The release cadence is optimized for _consistency_ – new releases happen weekly, on the same day of the week (Wednesday)
 * Out-of-band releases can & do happen to address critical security bugs or patch a broken release & we sometimes elect to skip weeks where there is competing priorities or vacation/OOO
-* There is **only one officially supported release branch**: [`npm@latest`)](https://github.com/npm/cli) (ie. the latest/stable version of npm)
+* There is **only one officially supported release branch**: [`npm@latest`](https://github.com/npm/cli) (ie. the latest/stable version of npm)
   * Our team does not support any LTS releases - you can read more about the versions of `npm` we support [here](https://github.com/npm/cli/wiki/Support-Policy).
 
 > **Note**:
