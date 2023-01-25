@@ -219,7 +219,7 @@ Dependency updates should all go through pull requests using the `deps:` convent
     git checkout -b deps/template-oss
     git commit -am 'chore(deps): @npmcli/template-oss@<version>'
     git push origin deps/template-oss
-    gh pr create -f
+    gh pr create -fg
     ```
 
 <hr>
@@ -284,6 +284,12 @@ The release pull request is created automatically by `release-please` whenever a
     node . dist-tag add npm@<X.Y.Z> latest
     ```
 
+1. Trigger `docs.npmjs.com` update
+
+    ```sh
+    gh workflow run update-cli.yml --repo npm/documentation
+    ```
+
 1. Merge release PR
 
     ```sh
@@ -294,28 +300,20 @@ The release pull request is created automatically by `release-please` whenever a
     node . run resetdeps
     ```
 
-1. Check For Release Tags
+1. Wait For Release Tags
 
-    Release Please will run on the just pushed release commit and create GitHub releases and tags for each package.
+    > **Warning**:
+    > The remaining steps all require the GitHub tags and releases to be created first.
+
+    Release Please will run on the just merged release commit and create GitHub releases and tags for each package. The release bot will will comment on this PR when the releases and tags are created.
+
+    > **Note**:
+    > The release workflow also includes the Node integration tests which do not need to finish before continuing.
+
+    You can watch the release workflow in your terminal with the following command:
 
     ```
-    gh run watch `gh run list -w release -L 1 --json databaseId -q ".[0].databaseId"`
-    ```
-
-1. [Post on Twitter](https://twitter.com/home)
-
-    ```text
-    New @npmjs release: <X.Y.Z>!
-
-    <GITHUB-RELEASE-LINK>
-
-    Release details...
-    ```
-
-1. Trigger `docs.npmjs.com` update
-
-    ```sh
-    gh workflow run update-cli.yml --repo npm/documentation
+    gh run watch `gh run list -R npm/cli -w release -b <BASE-BRANCH> -L 1 --json databaseId -q ".[0].databaseId"`
     ```
 
 1. Open `nodejs/node` PR to update `npm` to latest
