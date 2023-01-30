@@ -337,3 +337,13 @@ The release pull request is created automatically by `release-please` whenever a
     # This will create a PR on nodejs/node to the `v18.x-staging` branch
     gh workflow run create-node-pr.yml -f spec=next-<MAJOR> -f branch=18
     ```
+
+1. Label and fast-track `nodejs/node` PR
+
+    > **Note**:
+    > This requires being a `nodejs` collaborator. Currently @lukekarrys is so ping them to do these steps!
+
+    - Thumbs-up reaction on the Fast-track comment
+    - Add an LGTM / Approval
+    - Add `request-ci` label to get it running CI
+    - Add `commit-queue` label once everything is green
