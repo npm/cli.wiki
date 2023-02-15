@@ -128,7 +128,66 @@ The following steps need to be followed when a new major version is tagged `late
 
     > **Warning**:
     > There are probably more steps here!
-    
+
+### Syncing Chore and Template-OSS Commits
+
+Any commit to a branch with the pattern `release/v<MAJOR>` will create a backport release. Since our releases are run via local workflows, the `chore` commits updating these workflows should be ported to all active `release/v*` branches.
+
+This is not a perfect process, since some commits may contain code that is not runnable in CI on older supported versions of Node. Most of the non-test workflows are only run on the latest supported version of Node (eg if `v8` supports `^12.13.0 || ^14.15.0 || >=16.0.0` then they will run on `16`) which should overlap with later `npm` Node engines.
+
+With the above in mind, here are some commands we can run to apply the differences between a `release/v*` branch and `latest`:
+
+1. Switch to `release/v<MAJOR>` and branch from there:
+
+    ```sh
+    git checkout release/v<MAJOR>
+    git checkout -b sync-release-v<MAJOR>-chores
+    ```
+
+2. Apply the non-branch-specific diff in `scripts/`
+
+    Any `@npmcli/template-oss` config also lives in this directory, so later running `template-oss-apply` will apply anything synced in `scripts/`.
+
+    ```sh
+    git diff release/v<MAJOR> latest -- scripts/ ':(exclude)scripts/template-oss/branch-specific-config.js' | git apply
+    ```
+
+    These should be inspected manually and non-compatible changes should be reverted. Then the result can be committed.
+
+    ```sh
+    git commit -am 'chore: sync `scripts/` from `latest`'
+    ```
+
+3. Get the non-content diff in `docs/`:
+
+    The `docs` workspace can also contain tooling that needs to be ported over so that building the docs via the workflows will work across branches.
+
+    ```sh
+    git diff release/v<MAJOR> latest -- docs/ ':(exclude)docs/lib/content/'
+    ```
+
+    These should be inspected manually and non-compatible changes should be reverted. Then the result can be committed:
+
+    ```sh
+    git commit -am 'chore: sync `docs/` from `latest`'
+    ```
+
+1. Update `@npmcli/template-oss`
+
+    Now that any config has been synce, we can install the latest `@npmcli/template-oss` and apply the changes.
+
+    ```sh
+    node . i @npmcli/template-oss@latest -ws -iwr --save-exact
+    node . run template-oss-apply
+    git commit -am 'chore(deps): @npmcli/template-oss@<version>'
+    ```
+
+1. Open a PR to `release/v<MAJOR>`
+
+    ```sh
+    gh pr create --base release/v<MAJOR>
+    ```
+
 <hr>
 
 ## Weekly Tasks
