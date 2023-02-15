@@ -163,7 +163,7 @@ With the above in mind, here are some commands we can run to apply the differenc
     The `docs` workspace can also contain tooling that needs to be ported over so that building the docs via the workflows will work across branches.
 
     ```sh
-    git diff release/v<MAJOR> latest -- docs/ ':(exclude)docs/lib/content/'
+    git diff release/v<MAJOR> latest -- docs/ ':(exclude)docs/lib/content/' | git apply
     ```
 
     These should be inspected manually and non-compatible changes should be reverted. Then the result can be committed:
