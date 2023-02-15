@@ -243,7 +243,13 @@ The release pull request is created automatically by `release-please` whenever a
 
     ```sh
     gh pr checkout <PR-NUMBER> --force
+    ```
+
+    ```sh
     node . run resetdeps
+    ```
+
+    ```sh
     node scripts/git-dirty.js
     ```
 
@@ -253,10 +259,10 @@ The release pull request is created automatically by `release-please` whenever a
     gh pr checks --watch
     ```
 
-1. Publish the CLI
+1. Publish the CLI and workspaces
 
     > **Warning**:
-    > This will publish all updated workspaces, and will publish the CLI with the dist-tag set to `next-<MAJOR>`.
+    > This will publish all updated workspaces to `latest`, `prerelease` or `backport` depending on their version, and will publish the CLI with the dist-tag set to `next-<MAJOR>`.
 
     > **Note**:
     > The `--test` argument can optionally be omitted to run the publish process without running any tests locally.
@@ -269,6 +275,9 @@ The release pull request is created automatically by `release-please` whenever a
 
     ```sh
     npm i -g npm@<X.Y.Z>
+    ```
+
+    ```sh
     npm --version
     npm whoami
     npm help install
@@ -294,16 +303,28 @@ The release pull request is created automatically by `release-please` whenever a
 
     ```sh
     gh pr merge --rebase
+    ```
+
+    ```sh
     git checkout <BASE-BRANCH>
+    ```
+
+    ```sh
     git fetch
+    ```
+
+    ```sh
     git reset --hard origin/<BASE-BRANCH>
+    ```
+
+    ```sh
     node . run resetdeps
     ```
 
 1. Wait For Release Tags
 
     > **Warning**:
-    > The remaining steps all require the GitHub tags and releases to be created first.
+    > The remaining steps all require the GitHub tags and releases to be created first. These are done once this PR has been labelled with `autorelease: tagged`.
 
     Release Please will run on the just merged release commit and create GitHub releases and tags for each package. The release bot will will comment on this PR when the releases and tags are created.
 
@@ -319,23 +340,31 @@ The release pull request is created automatically by `release-please` whenever a
 1. Open `nodejs/node` PR to update `npm` to latest
 
     > **Warning**:
-    > You must wait for CI to create the release tags before running this step.
+    > You must wait for CI to create the release tags before running this step. These are done once this PR has been labelled with `autorelease: tagged`.
 
     Trigger the [**Create Node PR** action](https://github.com/npm/cli/actions/workflows/create-node-pr.yml). This will open a PR on `nodejs/node` to the `main` branch.
 
     > **Note**:
     > The resulting PR *may* need to be labelled if it is not intended to land on old Node versions.
 
+    First, sync our fork of node with the upstream source:
+
     ```sh
     gh repo sync npm/node --source nodejs/node --force
+    ```
+
+    Then, if we are opening a PR against the latest version of node:
+
+    ```sh
     gh workflow run create-node-pr.yml -f spec=next-<MAJOR>
     ```
 
     If the PR should be opened on a different branch (such as when doing backports) then run it with `-f branch=<BRANCH_NAME>`. There is also a shortcut to target a specific Node version by specifying a major version number with `-f branch=18` (or similar).
 
+    For example, this will create a PR on nodejs/node to the `v16.x-staging` branch:
+
     ```sh
-    # This will create a PR on nodejs/node to the `v18.x-staging` branch
-    gh workflow run create-node-pr.yml -f spec=next-<MAJOR> -f branch=18
+    gh workflow run create-node-pr.yml -f spec=next-<MAJOR> -f branch=16
     ```
 
 1. Label and fast-track `nodejs/node` PR
