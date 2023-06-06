@@ -396,6 +396,17 @@ The release pull request is created automatically by `release-please` whenever a
     gh run watch `gh run list -R npm/cli -w release -b <BASE-BRANCH> -L 1 --json databaseId -q ".[0].databaseId"`
     ```
 
+1. Mark GitHub Release as `latest`
+
+    > **Warning**:
+    > You must wait for CI to create the release tags before running this step. These are done once this PR has been labelled with `autorelease: tagged`.
+
+    Release Please will make GitHub Releases for the CLI and all workspaces, but GitHub has UI affordances for which release should appear as the "latest", which should always be the CLI. To mark the CLI release as latest run this command:
+
+    ```sh
+    gh release edit v<X.Y.Z> --latest
+    ```
+
 1. Open `nodejs/node` PR to update `npm` to latest
 
     > **Warning**:
