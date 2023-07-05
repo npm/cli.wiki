@@ -305,7 +305,7 @@ The release pull request is created automatically by `release-please` whenever a
     ```
 
     ```sh
-    node . run resetdeps
+    npm run resetdeps
     ```
 
     ```sh
@@ -404,7 +404,7 @@ The release pull request is created automatically by `release-please` whenever a
     Release Please will make GitHub Releases for the CLI and all workspaces, but GitHub has UI affordances for which release should appear as the "latest", which should always be the CLI. To mark the CLI release as latest run this command:
 
     ```sh
-    gh release edit v<X.Y.Z> --latest
+    gh release -R npm/cli edit v<X.Y.Z> --latest
     ```
 
 1. Open `nodejs/node` PR to update `npm` to latest
