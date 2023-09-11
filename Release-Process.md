@@ -124,10 +124,7 @@ The following steps need to be followed when a new major version is tagged `late
     node . dist-tag add npm@<NEW-MAJOR.Y.Z> latest
     ```
 
-1. TODO: There may be more of these?
-
-    > **Warning**:
-    > There are probably more steps here!
+1. Remove all the entries from the previous major version from `CHANGELOG.md` 
 
 ### Syncing Chore and Template-OSS Commits
 
