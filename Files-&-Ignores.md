@@ -4,8 +4,6 @@ Most npm users tend to simply publish their modules, and expect the appropriate 
 
 This wiki page documents a lot of the details around these mechanisms, hopes to clarify its corner cases, and points to specific issues related to what users would expect, or we would want, from these cases.
 
-There is also a [detailed test suite](https://github.com/npm/npm/blob/master/test/tap/files-and-ignores.js) covering most of the behavior discussed in this page.
-
 # `files`
 
 The `"files"` array in `package.json` is an optional field. When present, it should be an array of entries to be included when publishing your package. It looks something like this:
