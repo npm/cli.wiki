@@ -355,7 +355,11 @@ The release pull request is created automatically by `release-please` whenever a
     gh workflow run update-cli.yml --repo npm/documentation
     ```
 
-1. Merge release PR
+1. Approve and Merge release PR
+
+    ```sh
+    gh pr review --approve
+    ```sh
 
     ```sh
     gh pr merge --rebase
