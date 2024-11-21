@@ -359,7 +359,7 @@ The release pull request is created automatically by `release-please` whenever a
 
     ```sh
     gh pr review --approve
-    ```sh
+    ```
 
     ```sh
     gh pr merge --rebase
