@@ -93,18 +93,18 @@ When creating a new major release, first set the `prerelease: true` flag in the 
     > All breaking changes must be merged AND released before this step
 
     ```sh
-    git checkout latest
+    git checkout drop-prerelease
     # Remove `prerelease` flags from manifest
     git commit -am "feat: remove prerelease flags"
     # `release-please` uses the convention of an empty commit
     # to force all packages to be released
     git commit -m "feat: trigger release process" --allow-empty
-    # this cannot be made into a PR because rebasing on GitHub
-    # will remove the empty commit
-    git push origin latest
+    # PR MUST be squashed, because rebasing on GitHub will remove the empty commit
+    git push origin drop-prerelease
+    gh pr create
     ```
 
-    This will trigger a new release without a `-pre.<PRE_ID>` suffix that can be merged and published normally.
+    Squash merging that PR will trigger a new release without a `-pre.<PRE_ID>` suffix that can be merged and published normally.
 
 1. Combine all prerelease changelogs into the final GitHub Release notes
 
