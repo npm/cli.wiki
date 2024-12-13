@@ -6,7 +6,7 @@
   * Our team does not support any LTS releases - you can read more about the versions of `npm` we support [here](https://github.com/npm/cli/wiki/Support-Policy).
 
 > **Note**:
-> We're currently [shipping weekly releases](https://www.npmjs.com/package/npm?activeTab=versions) of `npm@latest` every Wednesday (& occasionally even more than once a week).
+> We're typically [ship releases](https://www.npmjs.com/package/npm?activeTab=versions) of `npm@latest` on Wednesdays.
 
 <hr>
 
