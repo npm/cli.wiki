@@ -1,12 +1,9 @@
 ## Overview
 
-* The release cadence is optimized for _consistency_ – new releases happen weekly, on the same day of the week (Wednesday)
-* Out-of-band releases can & do happen to address critical security bugs or patch a broken release & we sometimes elect to skip weeks where there is competing priorities or vacation/OOO
+* New releases happen on an as-needed basis
+* Out-of-band releases can & do happen to address critical security bugs or patch a broken release
 * There is **only one officially supported release branch**: [`npm@latest`](https://github.com/npm/cli) (ie. the latest/stable version of npm)
   * Our team does not support any LTS releases - you can read more about the versions of `npm` we support [here](https://github.com/npm/cli/wiki/Support-Policy).
-
-> **Note**:
-> We're typically [ship releases](https://www.npmjs.com/package/npm?activeTab=versions) of `npm@latest` on Wednesdays.
 
 <hr>
 
@@ -14,10 +11,9 @@
 
 Each release has a _release manager_, who is responsible for landing that release's pull requests and dependency upgrades, ensuring that the tests pass for the release branch, writing the release notes, and running through the actual release process (see below). The current release managers are the npm CLI team:
 
-* "nlf" / [@nlf](https://github.com/nlf)
 * "gar" / [@wraithgar](https://github.com/wraithgar)
-* Luke Karrys / [@lukekarrys](https://github.com/lukekarrys)
 * Nathan Fritz / [@fritzy](https://github.com/fritzy)
+* Michael Smith / [@owlstronaut](https://github.com/owlstronaut)
 
 ### Setting up to do releases
 
