@@ -7,22 +7,6 @@
 
 <hr>
 
-## Roles
-
-Each release has a _release manager_, who is responsible for landing that release's pull requests and dependency upgrades, ensuring that the tests pass for the release branch, writing the release notes, and running through the actual release process (see below). The current release managers are the npm CLI team:
-
-* "gar" / [@wraithgar](https://github.com/wraithgar)
-* Nathan Fritz / [@fritzy](https://github.com/fritzy)
-* Michael Smith / [@owlstronaut](https://github.com/owlstronaut)
-
-### Setting up to do releases
-
-If you're a new release manager, you need [a GPG key to sign releases](https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work) with. We've been using https://keybase.io/ to store/verify our public keys.
-
-In order to sign the release tags, you will need to set this also: `npm config set sign-git-tag true`
-
-<hr>
-
 ## Release Please
 
 Much of the release process is automated using a customized `release-please` script in [`@npmcli/template-oss`](https://github.com/npm/template-oss/blob/main/bin/release-please.js).
@@ -83,7 +67,7 @@ When creating a new major release, first set the `prerelease: true` flag in the 
     gh pr create -f
     ```
 
-1. One month later…, remove `prerelease` flag and commit
+1. When the time comes…, remove `prerelease` flag and commit
 
     > **Warning**:
     > All breaking changes must be merged AND released before this step
@@ -183,48 +167,10 @@ With the above in mind, here are some commands we can run to apply the differenc
 
 <hr>
 
-## Weekly Tasks
-
-### Merging Pull Requests
-
-1. Search for PRs to merge
-
-    Some helpful `gh` searches:
-
-    ```sh
-    gh pr list --draft=false --search "status:pending"
-    gh pr list --draft=false --search "status:success"
-    gh pr list --draft=false --search "review:required"
-    gh pr list --draft=false --search "review:approved"
-    ```
-
-1. Make sure the PR is targeting `latest` and not something else
-
-    ```sh
-    gh pr view --json baseRefName -q '.baseRefName'
-    ```
-
-1. Merge the pull request using squash or rebase
-
-    > **Note**:
-    > Prefer using rebase if the PR has multiple conventional commits.
-
-    Squash
-
-    ```sh
-    gh pr merge -s <pr-num>
-    ```
-
-    Rebase
-
-    ```sh
-    gh pr merge -r <pr-num>
-    ```
-
 ### Updating Dependencies
 
 > **Note**:
-> Workspace do not need to be updated, since the automated release process will sync all workspace versions as part of the release pull request.
+> Workspaces do not need to be updated, since the automated release process will sync all workspace versions as part of the release pull request.
 
 Dependency updates should all go through pull requests using the `deps:` conventional commit prefix. This section shows how to check for any outdated deps and make pull requests for them.
 
@@ -276,18 +222,12 @@ Dependency updates should all go through pull requests using the `deps:` convent
 
 <hr>
 
-## Release Day Tasks
-
-### Update any last minute deps
-
-See [`Updating Dependencies`](#updating-dependencies) for the process.
-
 ### Release the CLI and workspaces
 
 > **Note**:
 > A single release pull request is created for the CLI and all dependent workspaces by `release-please`.
 
-The release pull request is created automatically by `release-please` whenever a commit is pushed to the default branch. This PR should be left open until Release Day, when it should be checked to make sure all workflows are passing. You should checkout the branch locally and publish from there. Once everything is published the PR can be merged into `latest`.
+The release pull request is created automatically by `release-please` whenever a commit is pushed to the default branch. This very document is used to make the "Release Manager" comment in the PR.  All list items after the very last "#" section in this file will be used to populate that comment.
 
 1. Checkout the release branch
 
@@ -309,6 +249,13 @@ The release pull request is created automatically by `release-please` whenever a
 
     ```sh
     gh pr checks --watch
+    ```
+1. Log in to npm
+
+    npm login sessions are short lived, so you will want to have a fresh one before you publish.
+
+    ```sh
+    npm login
     ```
 
 1. Publish the CLI and workspaces
@@ -423,7 +370,7 @@ The release pull request is created automatically by `release-please` whenever a
     Then, if we are opening a PR against the latest version of node:
 
     ```sh
-    gh workflow run create-node-pr.yml -f spec=next-<MAJOR>
+    gh workflow run create-node-pr.yml -R npm/cli -f spec=next-<MAJOR>
     ```
 
     If the PR should be opened on a different branch (such as when doing backports) then run it with `-f branch=<BRANCH_NAME>`. There is also a shortcut to target a specific Node version by specifying a major version number with `-f branch=18` (or similar).
@@ -431,7 +378,7 @@ The release pull request is created automatically by `release-please` whenever a
     For example, this will create a PR on nodejs/node to the `v16.x-staging` branch:
 
     ```sh
-    gh workflow run create-node-pr.yml -f spec=next-<MAJOR> -f branch=16
+    gh workflow run create-node-pr.yml -R npm/cli -f spec=next-<MAJOR> -f branch=16
     ```
 
 1. Label and fast-track `nodejs/node` PR
