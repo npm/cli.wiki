@@ -285,6 +285,8 @@ The release pull request is created automatically by `release-please` whenever a
 
 1. Set `latest` `dist-tag` to newly published version
 
+    <!-- NOT FOR BACKPORT -->
+
     > **Warning**:
     > NOT FOR PRERELEASE: Do not run this step for prereleases or if `<MAJOR>` is not being set to `latest`.
 
@@ -293,6 +295,8 @@ The release pull request is created automatically by `release-please` whenever a
     ```
 
 1. Trigger `docs.npmjs.com` update
+
+    <!-- NOT FOR BACKPORT -->
 
     ```sh
     gh workflow run update-cli.yml --repo npm/documentation
@@ -342,6 +346,8 @@ The release pull request is created automatically by `release-please` whenever a
 
 1. Mark GitHub Release as `latest`
 
+    <!-- NOT FOR BACKPORT -->
+
     > **Warning**:
     > You must wait for CI to create the release tags before running this step. These are done once this PR has been labelled with `autorelease: tagged`.
 
@@ -351,15 +357,12 @@ The release pull request is created automatically by `release-please` whenever a
     gh release -R npm/cli edit v<X.Y.Z> --latest
     ```
 
-1. Open `nodejs/node` PR to update `npm` to latest
+1. Open `nodejs/node` PR to update `npm`
 
     > **Warning**:
     > You must wait for CI to create the release tags before running this step. These are done once this PR has been labelled with `autorelease: tagged`.
 
     Trigger the [**Create Node PR** action](https://github.com/npm/cli/actions/workflows/create-node-pr.yml). This will open a PR on `nodejs/node` to the `main` branch.
-
-    > **Note**:
-    > The resulting PR *may* need to be labelled if it is not intended to land on old Node versions.
 
     First, sync our fork of node with the upstream source:
 
@@ -373,7 +376,7 @@ The release pull request is created automatically by `release-please` whenever a
     gh workflow run create-node-pr.yml -R npm/cli -f spec=next-<MAJOR>
     ```
 
-    If the PR should be opened on a different branch (such as when doing backports) then run it with `-f branch=<BRANCH_NAME>`. There is also a shortcut to target a specific Node version by specifying a major version number with `-f branch=18` (or similar).
+    For backport releases, you must target the correct Node branch using `-f branch=<NODE_MAJOR>`. Make sure you are targeting the right Node major version for this npm version.
 
     For example, this will create a PR on nodejs/node to the `v16.x-staging` branch:
 
@@ -390,3 +393,4 @@ The release pull request is created automatically by `release-please` whenever a
     - Add an LGTM / Approval
     - Add `request-ci` label to get it running CI
     - Add `commit-queue` label once everything is green
+    - For backport releases, comment on the PR asking the Node.js team to add `dont-land-on-v<NODE_MAJOR>` labels for Node versions where this npm version should not be included
